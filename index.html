@@ -172,7 +172,7 @@
                 <a href="invasion.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-red/20 text-cyber-red border border-cyber-red/60 hover:bg-cyber-red hover:text-white shadow-sm shadow-cyber-red/30 transition-all active:scale-95">
                     Каталог вторжения 🔪
                 </a>
-                  <a href="trials.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-purple/20 text-cyber-red border border-cyber-purple/60 hover:bg-cyber-purple hover:text-white shadow-sm shadow-cyber-red/30 transition-all active:scale-95">
+                <a href="trials.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-purple/20 text-cyber-red border border-cyber-purple/60 hover:bg-cyber-purple hover:text-white shadow-sm shadow-cyber-red/30 transition-all active:scale-95">
                     Будущие испытания
                 </a>
                 <a href="catalogs.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:border-cyber-purple hover:text-white transition-all active:scale-95">
@@ -455,180 +455,92 @@
                 </div>
             </div>
 
-           <!-- Музыкальный терминал complexes Murkoff -->
-<div class="glass-panel rounded-2xl p-5 border border-cyber-purple/30 text-center">
-    <div class="border-b border-cyber-purple/30 pb-2 mb-3">
-        <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-white">🧪 Терминал хаба</h2>
-        <p class="text-[10px] text-cyber-muted mt-0.5">Аудио-шлюз изолятора</p>
-    </div>
-
-    <!-- Экран терминала -->
-    <div class="bg-black/80 border border-cyber-purple/50 rounded-xl p-3 mb-3 flex items-center justify-center gap-2 shadow-inner">
-        <span id="player-dot" class="w-2.5 h-2.5 rounded-full bg-gray-600 shadow-sm transition-all duration-300"></span>
-        <span id="track-title" class="font-mono text-xs text-cyber-purple truncate max-w-[180px]">Сигнал отключен</span>
-    </div>
-
-    <!-- Регулятор громкости -->
-    <div class="flex items-center gap-2 mb-3 px-1">
-        <span class="text-[10px] font-mono text-cyber-purple">🔊</span>
-        <input type="range" id="volume-control" min="0" max="1" step="0.05" value="0.3" 
-               oninput="changeVolume(this.value)" 
-               class="w-full h-1 bg-cyber-card rounded-lg appearance-none cursor-pointer accent-cyber-purple">
-    </div>
-
-    <!-- Кнопки управления -->
-    <div class="flex gap-2 font-mono text-xs">
-        <button id="play-btn" onclick="togglePlay()" class="flex-1 py-2 px-3 rounded-lg bg-cyber-card border border-cyber-purple text-cyber-purple font-bold hover:bg-cyber-purple hover:text-white transition-all active:scale-95 shadow-md shadow-cyber-purple/20">
-            ▶ ПУСК
-        </button>
-        <button onclick="nextTrack()" class="flex-1 py-2 px-3 rounded-lg bg-cyber-card border border-cyber-purple text-cyber-purple font-bold hover:bg-cyber-purple hover:text-white transition-all active:scale-95 shadow-md shadow-cyber-purple/20">
-            ⏭ СМЕНИТЬ
-        </button>
-    </div>
-
-    <audio id="ambient-audio" loop></audio>
-</div>
-
-<script>
-    const playlist = [
-        { name: "Home", url: "Home-Sweet-Home.mp3" }, 
-        { name: "Outlast Vibe", url: "Outlast_Vibe.mp3" }, 
-        { name: "Trials", url: "Outlast.mp3" }, 
-    ];
-
-    let currentTrackIndex = 0;
-    const audio = document.getElementById('ambient-audio');
-    const playBtn = document.getElementById('play-btn');
-    const playerDot = document.getElementById('player-dot');
-    const trackTitle = document.getElementById('track-title');
-    const volumeControl = document.getElementById('volume-control');
-
-    // Функция обновления громкости
-    function changeVolume(val) {
-        if (audio) {
-            audio.volume = parseFloat(val);
-        }
-    }
-
-    function loadTrack(index) {
-        currentTrackIndex = index;
-        audio.src = playlist[currentTrackIndex].url;
-        trackTitle.innerText = playlist[currentTrackIndex].name;
-        // Принудительно ставим громкость из ползунка при загрузке трека
-        audio.volume = volumeControl ? parseFloat(volumeControl.value) : 0.3;
-    }
-
-    function togglePlay() {
-        if (!audio.src || audio.src === window.location.href) {
-            loadTrack(0);
-        }
-
-        // Еще раз жестко применяем громкость перед воспроизведением
-        audio.volume = volumeControl ? parseFloat(volumeControl.value) : 0.3;
-
-        if (audio.paused) {
-            audio.play().then(() => {
-                playBtn.innerText = "⏸ СТОП";
-                if(playerDot) playerDot.classList.add('playing');
-                trackTitle.innerText = playlist[currentTrackIndex].name;
-            }).catch(e => {
-                trackTitle.innerText = "Ошибка воспроизведения";
-            });
-        } else {
-            audio.pause();
-            playBtn.innerText = "▶ ПУСК";
-            if(playerDot) playerDot.classList.remove('playing');
-            trackTitle.innerText = "На паузе";
-        }
-    }
-
-    function nextTrack() {
-        currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
-        loadTrack(currentTrackIndex);
-        if (!audio.paused) {
-            audio.play();
-        }
-    }
-
-    // Инициализация при загрузке
-    if (audio) {
-        audio.volume = 0.3; // 30% стартовая громкость
-    }
-</script>
-
-
-
-
-
-
-
-
-<!-- Сектор контроля / Модерация -->
-<div class="glass-panel rounded-2xl p-5 border border-cyber-purple/30 bg-cyber-card/60 relative overflow-hidden group">
-    <!-- Фоновое свечение при наведении -->
-    <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-cyber-purple/10 rounded-full blur-2xl group-hover:bg-cyber-purple/20 transition-all pointer-events-none"></div>
-
-    <div class="border-b border-cyber-purple/30 pb-3 mb-3 flex items-center justify-between">
-        <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-white flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-cyber-purple/20 border border-cyber-purple text-cyber-purple text-[10px] font-mono">К</span>
-            Контроль сети
-        </h2>
-        <span class="text-[9px] font-mono text-emerald-400 bg-emerald-950/50 border border-emerald-500/30 px-1.5 py-0.5 rounded animate-pulse">Администратор</span>
-    </div>
-
-    <ul class="space-y-2">
-        <li>
-            <a href="https://kinozal.me/" target="_blank" class="flex items-center justify-between p-2 rounded-xl bg-black/40 border border-cyber-purple/20 hover:border-cyber-purple hover:bg-cyber-purple/10 transition-all group/link">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-cyber-purple/20 border border-cyber-purple/40 flex items-center justify-center overflow-hidden shrink-0 group-hover/link:scale-110 transition-transform">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkKTqCT2BY4XNs-nCVsofLe_9713elcdjhQgS1NdA98ptTtRiPXoBsY3Io&s=10" alt="Kinozal" class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                        <div class="text-xs font-mono font-bold text-white group-hover/link:text-cyber-purple transition-colors">Кинозал.ТВ</div>
-                        <div class="text-[10px] text-cyber-muted">Торрент-трекер</div>
-                    </div>
+            <!-- Музыкальный терминал комплекса Murkoff -->
+            <div class="glass-panel rounded-2xl p-5 border border-cyber-purple/30 text-center">
+                <div class="border-b border-cyber-purple/30 pb-2 mb-3">
+                    <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-white">🧪 Терминал хаба</h2>
+                    <p class="text-[10px] text-cyber-muted mt-0.5">Аудио-шлюз изолятора</p>
                 </div>
-                <span class="text-xs text-cyber-purple group-hover/link:translate-x-0.5 transition-transform">↗</span>
-            </a>
-        </li>
-    </ul>
-</div>
 
+                <!-- Экран терминала -->
+                <div class="bg-black/80 border border-cyber-purple/50 rounded-xl p-3 mb-3 flex items-center justify-center gap-2 shadow-inner">
+                    <span id="player-dot" class="w-2.5 h-2.5 rounded-full bg-gray-600 shadow-sm transition-all duration-300"></span>
+                    <span id="track-title" class="font-mono text-xs text-cyber-purple truncate max-w-[180px]">Сигнал отключен</span>
+                </div>
 
+                <!-- Регулятор громкости -->
+                <div class="flex items-center gap-2 mb-3 px-1">
+                    <span class="text-[10px] font-mono text-cyber-purple">🔊</span>
+                    <input type="range" id="volume-control" min="0" max="1" step="0.05" value="0.3" 
+                           oninput="changeVolume(this.value)" 
+                           class="w-full h-1 bg-cyber-card rounded-lg appearance-none cursor-pointer accent-cyber-purple">
+                </div>
 
+                <!-- Кнопки управления -->
+                <div class="flex gap-2 font-mono text-xs">
+                    <button id="play-btn" onclick="togglePlay()" class="flex-1 py-2 px-3 rounded-lg bg-cyber-card border border-cyber-purple text-cyber-purple font-bold hover:bg-cyber-purple hover:text-white transition-all active:scale-95 shadow-md shadow-cyber-purple/20">
+                        ▶ ПУСК
+                    </button>
+                    <button onclick="nextTrack()" class="flex-1 py-2 px-3 rounded-lg bg-cyber-card border border-cyber-purple text-cyber-purple font-bold hover:bg-cyber-purple hover:text-white transition-all active:scale-95 shadow-md shadow-cyber-purple/20">
+                        ⏭ СМЕНИТЬ
+                    </button>
+                </div>
 
+                <audio id="ambient-audio" loop></audio>
+            </div>
 
+            <!-- Сектор контроля / Модерация -->
+            <div class="glass-panel rounded-2xl p-5 border border-cyber-purple/30 bg-cyber-card/60 relative overflow-hidden group">
+                <!-- Фоновое свечение при наведении -->
+                <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-cyber-purple/10 rounded-full blur-2xl group-hover:bg-cyber-purple/20 transition-all pointer-events-none"></div>
 
+                <div class="border-b border-cyber-purple/30 pb-3 mb-3 flex items-center justify-between">
+                    <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-cyber-purple/20 border border-cyber-purple text-cyber-purple text-[10px] font-mono">К</span>
+                        Контроль сети
+                    </h2>
+                    <span class="text-[9px] font-mono text-emerald-400 bg-emerald-950/50 border border-emerald-500/30 px-1.5 py-0.5 rounded animate-pulse">Администратор</span>
+                </div>
 
+                <ul class="space-y-2">
+                    <li>
+                        <a href="https://kinozal.me/" target="_blank" class="flex items-center justify-between p-2 rounded-xl bg-black/40 border border-cyber-purple/20 hover:border-cyber-purple hover:bg-cyber-purple/10 transition-all group/link">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-7 h-7 rounded-lg bg-cyber-purple/20 border border-cyber-purple/40 flex items-center justify-center overflow-hidden shrink-0 group-hover/link:scale-110 transition-transform">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkKTqCT2BY4XNs-nCVsofLe_9713elcdjhQgS1NdA98ptTtRiPXoBsY3Io&s=10" alt="Kinozal" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <div class="text-xs font-mono font-bold text-white group-hover/link:text-cyber-purple transition-colors">Кинозал.ТВ</div>
+                                    <div class="text-[10px] text-cyber-muted">Торрент-трекер</div>
+                                </div>
+                            </div>
+                            <span class="text-xs text-cyber-purple group-hover/link:translate-x-0.5 transition-transform">↗</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
 
+        </aside>
 
+    </div>
 
-
-
-
-
-
-
-
-
-
-
-            
     <!-- Футер страницы -->
-    <footer class="mt-auto border-t border-cyber-purple/20 bg-cyber-bg/90 py-6 text-center text-xs font-mono text-cyber-muted">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <footer class="w-full mt-auto border-t border-cyber-purple/20 bg-cyber-bg/90 py-6 text-center text-xs font-mono text-cyber-muted">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center gap-3">
             <div>
                 © 2026 <span class="text-white font-bold">PashaShineHub</span>. Все права защищены Murkoff Corporation.
             </div>
-            <div class="flex gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-5">
                 <a href="https://www.twitch.tv/pashashine" target="_blank" class="hover:text-cyber-purple transition-colors">Twitch</a>
                 <a href="https://discord.gg/pashashine" target="_blank" class="hover:text-cyber-purple transition-colors">Discord</a>
                 <a href="https://t.me/pasha_shine" target="_blank" class="hover:text-cyber-purple transition-colors">Telegram</a>
+                <a href="https://www.youtube.com/@PashaShine" target="_blank" class="hover:text-cyber-purple transition-colors">YouTube</a>
+                <a href="https://www.tiktok.com/@pashashine" target="_blank" class="hover:text-cyber-purple transition-colors">TikTok</a>
             </div>
         </div>
     </footer>
 
-    <!-- Кастомное всплывающее окно Пасхалки (заменяет alert) -->
+    <!-- Кастомное всплывающее окно Пасхалки -->
     <div id="custom-toast" class="fixed bottom-6 right-6 z-50 max-w-sm bg-cyber-card/95 border-2 border-cyber-purple rounded-2xl p-4 shadow-2xl shadow-cyber-purple/40 opacity-0 transform translate-y-8 scale-95 pointer-events-none backdrop-blur-md">
         <div class="flex items-start gap-3">
             <span class="text-2xl">⚠️</span>
@@ -641,10 +553,10 @@
 
     <!-- Логика плеера и пасхалок -->
     <script>
-        // Плейлист треков
         const playlist = [
+            { name: "Home", url: "Home-Sweet-Home.mp3" }, 
             { name: "Outlast Vibe", url: "Outlast_Vibe.mp3" }, 
-            { name: "Outlast Trials", url: "Outlast.mp3" }
+            { name: "Trials", url: "Outlast.mp3" }
         ];
 
         let currentTrackIndex = 0;
@@ -652,11 +564,19 @@
         const playBtn = document.getElementById('play-btn');
         const playerDot = document.getElementById('player-dot');
         const trackTitle = document.getElementById('track-title');
+        const volumeControl = document.getElementById('volume-control');
+
+        function changeVolume(val) {
+            if (audio) {
+                audio.volume = parseFloat(val);
+            }
+        }
 
         function loadTrack(index) {
             currentTrackIndex = index;
             audio.src = playlist[currentTrackIndex].url;
             trackTitle.innerText = playlist[currentTrackIndex].name;
+            audio.volume = volumeControl ? parseFloat(volumeControl.value) : 0.3;
         }
 
         function togglePlay() {
@@ -664,20 +584,26 @@
                 loadTrack(0);
             }
 
+            audio.volume = volumeControl ? parseFloat(volumeControl.value) : 0.3;
+
             if (audio.paused) {
                 audio.play().then(() => {
                     playBtn.innerText = "⏸ СТОП";
-                    playerDot.classList.remove('bg-gray-600');
-                    playerDot.classList.add('bg-cyber-green', 'shadow-cyber-green', 'animate-pulse-dot');
+                    if (playerDot) {
+                        playerDot.classList.remove('bg-gray-600');
+                        playerDot.classList.add('bg-cyber-green', 'shadow-cyber-green', 'animate-pulse-dot');
+                    }
                     trackTitle.innerText = playlist[currentTrackIndex].name;
                 }).catch(e => {
-                    trackTitle.innerText = "Ошибка аудиофайла";
+                    trackTitle.innerText = "Ошибка воспроизведения";
                 });
             } else {
                 audio.pause();
                 playBtn.innerText = "▶ ПУСК";
-                playerDot.classList.remove('bg-cyber-green', 'shadow-cyber-green', 'animate-pulse-dot');
-                playerDot.classList.add('bg-gray-600');
+                if (playerDot) {
+                    playerDot.classList.remove('bg-cyber-green', 'shadow-cyber-green', 'animate-pulse-dot');
+                    playerDot.classList.add('bg-gray-600');
+                }
                 trackTitle.innerText = "На паузе";
             }
         }
@@ -690,11 +616,10 @@
             }
         }
 
-        // Инициализация при старте
-        trackTitle.innerText = playlist[0].name;
-        audio.src = playlist[0].url;
+        if (audio) {
+            audio.volume = 0.3;
+        }
 
-        // Интерактив для карточек доски расследования
         function inspectCard(cardElement) {
             cardElement.classList.add('border-cyber-green', 'shadow-lg', 'shadow-cyber-green/30');
             setTimeout(() => {
@@ -702,7 +627,6 @@
             }, 600);
         }
 
-        // Сообщения Пасхалки
         const easterEggMessages = [
             "👁️ Доктор Истерман наблюдает за вами...",
             "⚡ Подача тока на ферму... Всё в норме.",
@@ -727,14 +651,10 @@
             }, 3500);
         }
 
-        // Автозагрузка первого трека по первому клику пользователя (для обхода автоплэй ограничений)
         document.addEventListener('click', function unlockAudio() {
-            const audioEl = document.getElementById('ambient-audio');
-            if (audioEl && (!audioEl.src || audioEl.src === window.location.href)) {
-                audioEl.src = playlist[0].url;
-                document.getElementById('track-title').innerText = playlist[0].name;
+            if (audio && (!audio.src || audio.src === window.location.href)) {
+                loadTrack(0);
             }
-            document.removeEventListener('click', unlockAudio);
         }, { once: true });
     </script>
 </body>
