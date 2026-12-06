@@ -189,7 +189,7 @@
     </header>
 
     <!-- ОСНОВНОЙ КОНТЕНТ (3 Колонки) -->
-    <div class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div id="page-content" class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         <!-- ЛЕВАЯ КОЛОНКА -->
         <aside class="lg:col-span-3 flex flex-col gap-6">
@@ -247,18 +247,7 @@
                 </ul>
             </div>
 
-
-
-
-
-
-
-
-
-
-            
-
-<!-- Музыкальный терминал комплекса Murkoff -->
+            <!-- Музыкальный терминал комплекса Murkoff -->
             <div class="glass-panel rounded-2xl p-5 border border-cyber-purple/30 text-center">
                 <div class="border-b border-cyber-purple/30 pb-2 mb-3">
                     <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-white">🧪 Терминал хаба</h2>
@@ -288,25 +277,10 @@
                         ⏭ СМЕНИТЬ
                     </button>
                 </div>
-
-                <audio id="ambient-audio" loop></audio>
             </div>
-
-            
-
-
-
-            
 
         </aside>
 
-
-
-
-
-
-
-        
         <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
         <main class="lg:col-span-6 flex flex-col gap-6">
 
@@ -585,75 +559,11 @@
         </div>
     </div>
 
-    <!-- Логика плеера и пасхалок -->
+    <!-- Общий плеер + бесшовная навигация -->
+    <script src="hub-player.js"></script>
+
+    <!-- Пасхалки и карточки -->
     <script>
-        const playlist = [
-            { name: "Home", url: "Home-Sweet-Home.mp3" }, 
-            { name: "Outlast Vibe", url: "Outlast_Vibe.mp3" }, 
-            { name: "Trials", url: "Outlast.mp3" }
-        ];
-
-        let currentTrackIndex = 0;
-        const audio = document.getElementById('ambient-audio');
-        const playBtn = document.getElementById('play-btn');
-        const playerDot = document.getElementById('player-dot');
-        const trackTitle = document.getElementById('track-title');
-        const volumeControl = document.getElementById('volume-control');
-
-        function changeVolume(val) {
-            if (audio) {
-                audio.volume = parseFloat(val);
-            }
-        }
-
-        function loadTrack(index) {
-            currentTrackIndex = index;
-            audio.src = playlist[currentTrackIndex].url;
-            trackTitle.innerText = playlist[currentTrackIndex].name;
-            audio.volume = volumeControl ? parseFloat(volumeControl.value) : 0.3;
-        }
-
-        function togglePlay() {
-            if (!audio.src || audio.src === window.location.href) {
-                loadTrack(0);
-            }
-
-            audio.volume = volumeControl ? parseFloat(volumeControl.value) : 0.3;
-
-            if (audio.paused) {
-                audio.play().then(() => {
-                    playBtn.innerText = "⏸ СТОП";
-                    if (playerDot) {
-                        playerDot.classList.remove('bg-gray-600');
-                        playerDot.classList.add('bg-cyber-green', 'shadow-cyber-green', 'animate-pulse-dot');
-                    }
-                    trackTitle.innerText = playlist[currentTrackIndex].name;
-                }).catch(e => {
-                    trackTitle.innerText = "Ошибка воспроизведения";
-                });
-            } else {
-                audio.pause();
-                playBtn.innerText = "▶ ПУСК";
-                if (playerDot) {
-                    playerDot.classList.remove('bg-cyber-green', 'shadow-cyber-green', 'animate-pulse-dot');
-                    playerDot.classList.add('bg-gray-600');
-                }
-                trackTitle.innerText = "На паузе";
-            }
-        }
-
-        function nextTrack() {
-            currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
-            loadTrack(currentTrackIndex);
-            if (!audio.paused) {
-                audio.play();
-            }
-        }
-
-        if (audio) {
-            audio.volume = 0.3;
-        }
-
         function inspectCard(cardElement) {
             cardElement.classList.add('border-cyber-green', 'shadow-lg', 'shadow-cyber-green/30');
             setTimeout(() => {
@@ -684,12 +594,6 @@
                 toast.style.pointerEvents = 'none';
             }, 3500);
         }
-
-        document.addEventListener('click', function unlockAudio() {
-            if (audio && (!audio.src || audio.src === window.location.href)) {
-                loadTrack(0);
-            }
-        }, { once: true });
     </script>
 </body>
 </html>
