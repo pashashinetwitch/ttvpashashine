@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PashaShineHub</title>
+    <title>PashaShineHub — Зимнее издание</title>
     <!-- Подключение Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,6 +26,7 @@
                             darkRed: '#1a0609',
                             green: '#00ff66',
                             gold: '#ffb700',
+                            ice: '#7dd3fc',
                             text: '#e2e8f0',
                             muted: '#94a3b8'
                         }
@@ -39,7 +40,7 @@
         }
     </script>
     <style>
-        /* Базовые эффекты и кастомный стили */
+        /* Базовые эффекты и кастомные стили */
         body {
             background-color: #050508;
             color: #e2e8f0;
@@ -61,10 +62,10 @@
             background-size: 100% 4px;
             pointer-events: none;
             z-index: 999;
-            opacity: 0.6;
+            opacity: 0.55;
         }
 
-        /* Неоновое свечение элементов */
+        /* Неовое свечение элементов */
         .glow-purple {
             box-shadow: 0 0 25px rgba(145, 70, 255, 0.25), inset 0 0 15px rgba(145, 70, 255, 0.1);
         }
@@ -79,12 +80,46 @@
             box-shadow: 0 0 35px rgba(255, 51, 75, 0.45), inset 0 0 20px rgba(255, 51, 75, 0.2);
         }
 
+        .glow-winter {
+            box-shadow: 0 0 25px rgba(125, 211, 252, 0.18), inset 0 0 15px rgba(145, 70, 255, 0.12);
+        }
+
         /* Glassmorphism карточки */
         .glass-panel {
-            background: rgba(12, 12, 20, 0.75);
+            background: rgba(12, 12, 20, 0.78);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(145, 70, 255, 0.25);
+            border: 1px solid rgba(145, 70, 255, 0.28);
+        }
+
+        /* Падающие снежинки */
+        #snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 998;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: #e0f2fe;
+            user-select: none;
+            text-shadow: 0 0 6px rgba(125, 211, 252, 0.8);
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-20px) translateX(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(50vh) translateX(18px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(105vh) translateX(-12px) rotate(360deg);
+            }
         }
 
         /* Кастомный Scrollbar */
@@ -121,7 +156,7 @@
 
         /* Анимированный градиентный текст */
         .gradient-text {
-            background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #9146ff 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #bae6fd 45%, #c4b5fd 75%, #9146ff 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -131,7 +166,7 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* Кастомный кастом модального уведомления вместо alert */
+        /* Кастомное модальное уведомление */
         #custom-toast {
             transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
@@ -146,28 +181,40 @@
     <!-- Сканирующий фоновый оверлей -->
     <div class="scanline-overlay"></div>
 
-    <!-- Анимированные размытые неоновые сферы на фоне -->
+    <!-- Контейнер падающего снега -->
+    <div id="snow-container"></div>
+
+    <!-- Анимированные размытые неоновые и морозные сферы на фоне -->
     <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-cyber-purple/15 rounded-full blur-[120px] pointer-events-none"></div>
     <div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-cyber-red/10 rounded-full blur-[140px] pointer-events-none"></div>
-    <div class="fixed top-[40%] right-[30%] w-[350px] h-[350px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="fixed top-[25%] left-[35%] w-[420px] h-[420px] bg-sky-400/10 rounded-full blur-[130px] pointer-events-none"></div>
 
-    <!-- ВЕРХНЯЯ НАВИГАЦИЯ -->
-    <header class="sticky top-0 z-50 w-full glass-panel border-b border-cyber-purple/30 shadow-lg shadow-cyber-purple/10">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
-            <!-- Логотип бренда -->
-            <a href="index.html" class="flex items-center gap-2 group">
-                <div class="w-8 h-8 rounded-lg bg-cyber-purple/20 border border-cyber-purple flex items-center justify-center font-mono font-bold text-cyber-purple group-hover:bg-cyber-purple group-hover:text-white transition-all shadow-md shadow-cyber-purple/30">
+    <!-- ВЕРХНЯЯ НОВОГОДНЯЯ НАВИГАЦИЯ -->
+    <header class="sticky top-0 z-50 w-full glass-panel border-b border-sky-300/30 shadow-lg shadow-cyber-purple/15">
+        <!-- Тонкая неоновая гирлянда по самому верху -->
+        <div class="w-full h-[3px] bg-gradient-to-r from-cyber-purple via-sky-300 via-cyber-red via-amber-300 to-cyber-purple opacity-85"></div>
+
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4 relative">
+            <!-- Логотип бренда с новогодним декором -->
+            <a href="index.html" class="flex items-center gap-2.5 group relative">
+                <div class="relative w-9 h-9 rounded-lg bg-cyber-purple/20 border border-sky-300/50 flex items-center justify-center font-mono font-bold text-cyber-purple group-hover:bg-cyber-purple group-hover:text-white transition-all shadow-md shadow-cyber-purple/30">
+                    <!-- Новогодняя шапочка на иконке -->
+                    <span class="absolute -top-3 -left-2 text-base -rotate-12 select-none pointer-events-none">🎅</span>
                     P
                 </div>
-                <span class="font-mono font-extrabold tracking-wider text-lg text-white group-hover:text-cyber-purple transition-colors">
-                    PASHA<span class="text-cyber-purple">SHINE</span><span class="text-xs text-cyber-muted font-normal ml-1">HUB</span>
-                </span>
+                <div class="flex flex-col">
+                    <span class="font-mono font-extrabold tracking-wider text-lg text-white group-hover:text-sky-200 transition-colors flex items-center gap-1.5">
+                        PASHA<span class="text-cyber-purple">SHINE</span><span class="text-xs text-sky-300 font-normal">HUB</span>
+                        <span class="text-sm" title="С Новым Годом!">🎄</span>
+                    </span>
+                    <span class="text-[9px] font-mono text-sky-300/80 tracking-widest uppercase">❄️ Winter Protocol 2026 🦌</span>
+                </div>
             </a>
 
             <!-- Ссылки навигации -->
             <nav class="flex flex-wrap items-center justify-center gap-2">
-                <a href="index.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-purple/20 text-white border border-cyber-purple shadow-sm shadow-cyber-purple/50 transition-all hover:bg-cyber-purple hover:shadow-lg hover:shadow-cyber-purple/40 active:scale-95">
-                    Главная Хаба
+                <a href="index.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-purple/25 text-white border border-sky-300/60 shadow-sm shadow-sky-400/30 transition-all hover:bg-cyber-purple hover:shadow-lg hover:shadow-cyber-purple/40 active:scale-95">
+                    ❄️ Главная Хаба
                 </a>
                 <a href="invasion.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-red/20 text-cyber-red border border-cyber-red/60 hover:bg-cyber-red hover:text-white shadow-sm shadow-cyber-red/30 transition-all active:scale-95">
                     Каталог вторжения 🔪
@@ -175,14 +222,14 @@
                 <a href="trials.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-purple/20 text-cyber-red border border-cyber-purple/60 hover:bg-cyber-purple hover:text-white shadow-sm shadow-cyber-red/30 transition-all active:scale-95">
                     Будущие испытания
                 </a>
-                <a href="catalogs.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:border-cyber-purple hover:text-white transition-all active:scale-95">
+                <a href="catalogs.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:border-sky-300/60 hover:text-white transition-all active:scale-95">
                     Игровые каталоги
                 </a>
-                <a href="wishlist.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:border-cyber-purple hover:text-white transition-all active:scale-95">
-                    Желаемое
+                <a href="wishlist.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:border-sky-300/60 hover:text-white transition-all active:scale-95">
+                    🎁 Желаемое
                 </a>
-                <a href="donate.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-purple text-white border border-cyber-purpleGlow hover:bg-cyber-purpleGlow hover:shadow-lg hover:shadow-cyber-purple/50 transition-all active:scale-95">
-                    Меценаты
+                <a href="donate.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-gradient-to-r from-cyber-purple to-indigo-600 text-white border border-sky-300/60 hover:brightness-110 hover:shadow-lg hover:shadow-cyber-purple/50 transition-all active:scale-95">
+                    🦌 Меценаты
                 </a>
             </nav>
         </div>
@@ -195,22 +242,23 @@
         <aside class="lg:col-span-3 flex flex-col gap-6">
             
             <!-- Профиль стримера -->
-            <div class="glass-panel rounded-2xl p-5 border border-cyber-purple/30 glow-purple text-center relative overflow-hidden group">
-                <div class="absolute inset-0 bg-gradient-to-b from-cyber-purple/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div class="glass-panel rounded-2xl p-5 border border-sky-300/35 glow-purple text-center relative group">
+                <div class="absolute inset-0 rounded-2xl bg-gradient-to-b from-sky-400/10 via-cyber-purple/10 to-transparent opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
                 
                 <div class="relative z-10">
                     <div class="relative w-24 h-24 mx-auto mb-4">
+                        <span class="absolute -top-3 -right-1 text-xl rotate-12 z-20 select-none pointer-events-none">🎅</span>
                         <img src="666.png" 
                              onerror="this.src='https://placehold.co/100x100/181820/bf94ff?text=PashaShine'" 
                              alt="PashaShine Avatar" 
-                             class="w-full h-full object-cover rounded-full border-2 border-cyber-purple shadow-lg shadow-cyber-purple/50 cursor-pointer transition-transform duration-300 hover:scale-105 hover:rotate-6" 
+                             class="w-full h-full object-cover rounded-full border-2 border-sky-300/70 shadow-lg shadow-cyber-purple/50 cursor-pointer transition-transform duration-300 hover:scale-105 hover:rotate-6" 
                              title="НЕ НАЖИМАТЬ!" 
                              onclick="triggerEasterEgg()">
                         <span class="absolute bottom-1 right-1 w-4 h-4 bg-cyber-green rounded-full border-2 border-cyber-bg animate-pulse-dot" title="В эфире / Онлайн"></span>
                     </div>
 
                     <h1 class="text-xl font-bold text-white tracking-wide">PashaShine</h1>
-                    <p class="text-xs font-mono text-cyber-purple font-semibold uppercase tracking-widest mt-0.5 mb-4">Twitch Streamer</p>
+                    <p class="text-xs font-mono text-sky-300 font-semibold uppercase tracking-widest mt-0.5 mb-4">❄️ Twitch Streamer ❄️</p>
                     
                     <a href="https://www.twitch.tv/pashashine" target="_blank" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase font-mono tracking-wider bg-cyber-purple text-white shadow-md shadow-cyber-purple/30 hover:bg-cyber-purpleGlow hover:shadow-cyber-purple/60 transition-all active:scale-95">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
@@ -248,14 +296,14 @@
             </div>
 
             <!-- Музыкальный терминал комплекса Murkoff -->
-            <div class="glass-panel rounded-2xl p-5 border border-cyber-purple/30 text-center">
+            <div class="glass-panel rounded-2xl p-5 border border-sky-300/30 text-center">
                 <div class="border-b border-cyber-purple/30 pb-2 mb-3">
-                    <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-white">🧪 Терминал хаба</h2>
-                    <p class="text-[10px] text-cyber-muted mt-0.5">Аудио-шлюз изолятора</p>
+                    <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-white">❄️ Терминал хаба</h2>
+                    <p class="text-[10px] text-sky-300/80 mt-0.5">Зимний аудио-шлюз изолятора</p>
                 </div>
 
                 <!-- Экран терминала -->
-                <div class="bg-black/80 border border-cyber-purple/50 rounded-xl p-3 mb-3 flex items-center justify-center gap-2 shadow-inner">
+                <div class="bg-black/80 border border-sky-300/40 rounded-xl p-3 mb-3 flex items-center justify-center gap-2 shadow-inner">
                     <span id="player-dot" class="w-2.5 h-2.5 rounded-full bg-gray-600 shadow-sm transition-all duration-300"></span>
                     <span id="track-title" class="font-mono text-xs text-cyber-purple truncate max-w-[180px]">Сигнал отключен</span>
                 </div>
@@ -285,14 +333,18 @@
         <main class="lg:col-span-6 flex flex-col gap-6">
 
             <!-- Приветственный глав-блок -->
-            <div class="glass-panel rounded-2xl p-6 text-center border border-cyber-purple/40 glow-purple relative overflow-hidden">
-                <div class="absolute -top-12 -left-12 w-32 h-32 bg-cyber-purple/20 rounded-full blur-2xl"></div>
+            <div class="glass-panel rounded-2xl p-6 text-center border border-sky-300/40 glow-winter relative">
+                <div class="flex items-center justify-center gap-2 text-xs font-mono text-sky-300 mb-2">
+                    <span>🦌</span>
+                    <span>СЕЗОННОЕ ОБНОВЛЕНИЕ • ЗИМА / НОВЫЙ ГОД</span>
+                    <span>🎄</span>
+                </div>
                 <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-4 gradient-text">
                     Добро пожаловать в хаб стримера PashaShine
                 </h1>
                 <p class="text-xs md:text-sm text-cyber-muted leading-relaxed max-w-xl mx-auto font-normal">
                     Это центральная база моего проекта, где собрано всё, что связано с <strong class="text-white font-semibold">The Outlast Trials</strong> и моим каналом: архивы вторжений, игровые каталоги, патчи игры, журнал обновлений, результаты сезонов, статистика, информация о сетапе, а также ссылки на все мои площадки.
-                    <br><span class="inline-block mt-2 text-cyber-purple font-mono text-xs">Хаб регулярно обновляется и пополняется новым контентом.</span>
+                    <br><span class="inline-block mt-2 text-sky-300 font-mono text-xs">❄️ Хаб регулярно обновляется и пополняется новым контентом.</span>
                 </p>
             </div>
 
@@ -302,7 +354,7 @@
                     <h2 class="text-base font-mono font-bold uppercase tracking-wider text-white flex items-center gap-2">
                         <span>💎</span> Поддержка Хаба
                     </h2>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyber-purple/20 text-cyber-purple border border-cyber-purple/40">HALL OF FAME</span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-300/40">❄️ HALL OF FAME</span>
                 </div>
                 <div class="text-xs text-cyber-muted space-y-3 leading-relaxed">
                     <p class="font-semibold text-white/90">👑💎 ЗАЛ СЛАВЫ ХАБА 💎👑</p>
@@ -314,16 +366,16 @@
                         </div>
                         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs text-white">
                             <li class="p-2 rounded-lg bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-between">
-                                <span>Flent</span> <span class="text-yellow-400"></span>
+                                <span>Flent</span> <span class="text-yellow-400">👑</span>
                             </li>
                             <li class="p-2 rounded-lg bg-slate-300/10 border border-slate-300/30 flex items-center justify-between">
-                                <span>Stevenrichter1996</span> <span class="text-slate-300"></span>
+                                <span>Stevenrichter1996</span> <span class="text-sky-300">❄️</span>
                             </li>
                             <li class="p-2 rounded-lg bg-amber-700/10 border border-amber-700/30 flex items-center justify-between">
-                                <span>Ravenous_vest</span> <span></span>
+                                <span>Ravenous_vest</span> <span>🎄</span>
                             </li>
                             <li class="p-2 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-between">
-                                <span>au_hero_wormix_54</span> <span></span>
+                                <span>au_hero_wormix_54</span> <span>🦌</span>
                             </li>
                         </ul>
                     </div>
@@ -376,8 +428,8 @@
                     </div>
 
                     <!-- Сезон 8 -->
-                    <div class="evidence-card glass-panel p-4 rounded-xl border border-dashed border-cyber-purple/50 relative cursor-pointer group" onclick="inspectCard(this)">
-                        <span class="absolute top-2 right-3 text-sm filter drop-shadow">📌</span>
+                    <div class="evidence-card glass-panel p-4 rounded-xl border border-dashed border-sky-300/50 relative cursor-pointer group" onclick="inspectCard(this)">
+                        <span class="absolute top-2 right-3 text-sm filter drop-shadow">❄️</span>
                         <span class="font-mono text-[10px] text-cyber-red uppercase tracking-widest block mb-1">SEASON 8</span>
                         <h3 class="text-sm font-bold text-white mb-1">Сезон еще не вышел</h3>
                         <p class="text-xs text-cyber-muted mb-3">GOLD I не достигнуто</p>
@@ -422,7 +474,7 @@
                             <li class="flex justify-between border-b border-cyber-border/30 pb-1"><span class="text-white">Видеокарта:</span> <span>AMD Radeon RX 580</span></li>
                             <li class="flex justify-between border-b border-cyber-border/30 pb-1"><span class="text-white">Процессор:</span> <span>Intel Core i7-3770K</span></li>
                             <li class="flex justify-between border-b border-cyber-border/30 pb-1"><span class="text-white">ОЗУ:</span> <span>16 GB RAM</span></li>
-                            <li class="flex justify-between pb-1"><span class="text-white">Монитор:</span> <span>Xiaomi A27i</span></li>
+                            <li class="flex justify-between border-b border-cyber-border/30 pb-1"><span class="text-white">Монитор:</span> <span>Xiaomi A27i</span></li>
                             <li class="flex justify-between pb-1"><span class="text-white">Наушники:</span> <span>Redmi Buds 6 Active</span></li>
                         </ul>
                     </div>
@@ -435,9 +487,10 @@
         <aside class="lg:col-span-3 flex flex-col gap-6">
 
             <!-- Социальные сети -->
-            <div class="glass-panel rounded-2xl p-5 border border-cyber-purple/30">
-                <div class="border-b border-cyber-purple/30 pb-3 mb-4">
+            <div class="glass-panel rounded-2xl p-5 border border-sky-300/35">
+                <div class="border-b border-cyber-purple/30 pb-3 mb-4 flex items-center justify-between">
                     <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-white">Комьюнити Хаба</h2>
+                    <span class="text-sm">🦌</span>
                 </div>
 
                 <div class="flex flex-col gap-2.5">
@@ -478,7 +531,7 @@
                     </a>
 
                     <!-- YouTube -->
-                    <a href="https://www.youtube.com/@pashashine" target="_blank" class="flex items-center gap-3 p-3 rounded-xl bg-cyber-card border border-cyber-border/50 hover:border-[#FF0000] hover:bg-[#FF0000]/10 hover:shadow-md hover:shadow-[#FF0000]/20 transition-all group">
+                    <a href="https://www.youtube.com/@PashaShine" target="_blank" class="flex items-center gap-3 p-3 rounded-xl bg-cyber-card border border-cyber-border/50 hover:border-[#FF0000] hover:bg-[#FF0000]/10 hover:shadow-md hover:shadow-[#FF0000]/20 transition-all group">
                         <svg class="w-5 h-5 fill-[#FF0000] group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                         <div class="flex flex-col">
                             <strong class="text-xs text-white group-hover:text-[#FF0000] transition-colors">YouTube</strong>
@@ -497,10 +550,8 @@
                 </div>
             </div>
 
-        
             <!-- Сектор контроля / Модерация -->
             <div class="glass-panel rounded-2xl p-5 border border-cyber-purple/30 bg-cyber-card/60 relative overflow-hidden group">
-                <!-- Фоновое свечение при наведении -->
                 <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-cyber-purple/10 rounded-full blur-2xl group-hover:bg-cyber-purple/20 transition-all pointer-events-none"></div>
 
                 <div class="border-b border-cyber-purple/30 pb-3 mb-3 flex items-center justify-between">
@@ -534,10 +585,10 @@
     </div>
 
     <!-- Футер страницы -->
-    <footer class="w-full mt-auto border-t border-cyber-purple/20 bg-cyber-bg/90 py-6 text-center text-xs font-mono text-cyber-muted">
+    <footer class="w-full mt-auto border-t border-sky-300/20 bg-cyber-bg/90 py-6 text-center text-xs font-mono text-cyber-muted relative">
         <div class="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center gap-3">
             <div>
-                © 2026 <span class="text-white font-bold">PashaShineHub</span>. Все права защищены Murkoff Corporation.
+                ❄️ © 2026 <span class="text-white font-bold">PashaShineHub</span>. Все права защищены Murkoff Corporation. 🎄
             </div>
             <div class="flex flex-wrap items-center justify-center gap-5">
                 <a href="https://www.twitch.tv/pashashine" target="_blank" class="hover:text-cyber-purple transition-colors">Twitch</a>
@@ -563,7 +614,7 @@
     <!-- Общий плеер + бесшовная навигация -->
     <script src="hub-player.js"></script>
 
-    <!-- Пасхалки и карточки -->
+    <!-- Пасхалки, карточки и генератор снегопада -->
     <script>
         function inspectCard(cardElement) {
             cardElement.classList.add('border-cyber-green', 'shadow-lg', 'shadow-cyber-green/30');
@@ -573,10 +624,10 @@
         }
 
         const easterEggMessages = [
-            "👁️ Доктор Истерман наблюдает за вами...",
-            "⚡ Подача тока на ферму... Всё в норме.",
-            "🧪 Обнаружен образец крови Амелии.",
-            "🔒 Доступ к секретному терминалу 'Побег' закрыт."
+            "👁️ Доктор Истерман наблюдает за вами... Даже в Новый год.",
+            "⚡ Подача тока на гирлянды фермы... Всё в норме.",
+            "🧪 Обнаружен образец праздничного оливье Амелии.",
+            "🦌 Олени Санты замечены на радаре комплекса Murkoff."
         ];
 
         let toastTimeout;
@@ -595,6 +646,26 @@
                 toast.style.pointerEvents = 'none';
             }, 3500);
         }
+
+        // Лёгкий фоновый снегопад
+        (function initSnowfall() {
+            const container = document.getElementById('snow-container');
+            if (!container) return;
+            const flakes = ['❄', '❅', '❆', '•'];
+            const count = 18;
+
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 10 + 9) + 'px';
+                flake.style.opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
+                flake.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                flake.style.animationDelay = '-' + (Math.random() * 15) + 's';
+                container.appendChild(flake);
+            }
+        })();
     </script>
 </body>
 </html>
