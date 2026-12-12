@@ -65,7 +65,7 @@
             opacity: 0.55;
         }
 
-        /* Неоновое свечение элементов */
+        /* Неовое свечение элементов */
         .glow-purple {
             box-shadow: 0 0 25px rgba(145, 70, 255, 0.25), inset 0 0 15px rgba(145, 70, 255, 0.1);
         }
@@ -90,43 +90,6 @@
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(145, 70, 255, 0.28);
-        }
-
-        /* Снежная шапка сверху блоков (твоя картинка снега) */
-        .snow-cap-top {
-            position: relative;
-        }
-        .snow-cap-top::before {
-            content: '';
-            position: absolute;
-            top: -10px;
-            left: -2px;
-            right: -2px;
-            height: 22px;
-            background-image: url('https://i129.fastpic.org/big/2026/1212/3a/d690750387de69d68e82cec5919b153a.png');
-            background-repeat: repeat-x;
-            background-size: auto 22px;
-            background-position: top center;
-            pointer-events: none;
-            z-index: 25;
-            filter: drop-shadow(0 3px 6px rgba(125, 211, 252, 0.35));
-        }
-
-        /* Снежная кромка под шапкой */
-        .header-snow-drip {
-            position: absolute;
-            bottom: -14px;
-            left: 0;
-            width: 100%;
-            height: 18px;
-            background-image: url('https://i129.fastpic.org/big/2026/1212/3a/d690750387de69d68e82cec5919b153a.png');
-            background-repeat: repeat-x;
-            background-size: auto 18px;
-            background-position: top center;
-            pointer-events: none;
-            z-index: 60;
-            opacity: 0.9;
-            filter: drop-shadow(0 4px 8px rgba(125, 211, 252, 0.35));
         }
 
         /* Падающие снежинки */
@@ -270,19 +233,16 @@
                 </a>
             </nav>
         </div>
-
-        <!-- Снежная кромка под шапкой -->
-        <div class="header-snow-drip"></div>
     </header>
 
     <!-- ОСНОВНОЙ КОНТЕНТ (3 Колонки) -->
-    <div id="page-content" class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 pt-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div id="page-content" class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         <!-- ЛЕВАЯ КОЛОНКА -->
         <aside class="lg:col-span-3 flex flex-col gap-6">
             
-            <!-- Профиль стримера со снежной шапкой -->
-            <div class="glass-panel snow-cap-top rounded-2xl p-5 border border-sky-300/35 glow-purple text-center relative group">
+            <!-- Профиль стримера -->
+            <div class="glass-panel rounded-2xl p-5 border border-sky-300/35 glow-purple text-center relative group">
                 <div class="absolute inset-0 rounded-2xl bg-gradient-to-b from-sky-400/10 via-cyber-purple/10 to-transparent opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
                 
                 <div class="relative z-10">
@@ -372,8 +332,8 @@
         <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
         <main class="lg:col-span-6 flex flex-col gap-6">
 
-            <!-- Приветственный глав-блок со снежной шапкой -->
-            <div class="glass-panel snow-cap-top rounded-2xl p-6 text-center border border-sky-300/40 glow-winter relative">
+            <!-- Приветственный глав-блок -->
+            <div class="glass-panel rounded-2xl p-6 text-center border border-sky-300/40 glow-winter relative">
                 <div class="flex items-center justify-center gap-2 text-xs font-mono text-sky-300 mb-2">
                     <span>🦌</span>
                     <span>СЕЗОННОЕ ОБНОВЛЕНИЕ • ЗИМА / НОВЫЙ ГОД</span>
@@ -526,8 +486,8 @@
         <!-- ПРАВАЯ КОЛОНКА -->
         <aside class="lg:col-span-3 flex flex-col gap-6">
 
-            <!-- Социальные сети со снежной шапкой -->
-            <div class="glass-panel snow-cap-top rounded-2xl p-5 border border-sky-300/35">
+            <!-- Социальные сети -->
+            <div class="glass-panel rounded-2xl p-5 border border-sky-300/35">
                 <div class="border-b border-cyber-purple/30 pb-3 mb-4 flex items-center justify-between">
                     <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-white">Комьюнити Хаба</h2>
                     <span class="text-sm">🦌</span>
