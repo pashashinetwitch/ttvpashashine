@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PashaShineHub — Галерея обложек стримов</title>
+    <!-- Подключение Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            bg: '#050508',
+                            card: '#0c0c14',
+                            border: '#3c1a78',
+                            purple: '#9146FF',
+                            purpleGlow: '#b275ff',
+                            red: '#ff334b',
+                            redGlow: '#ff6677',
+                            darkRed: '#1a0609',
+                            green: '#00ff66',
+                            gold: '#ffb700',
+                            ice: '#7dd3fc',
+                            text: '#e2e8f0',
+                            muted: '#94a3b8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050508;
+            color: #e2e8f0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Сканирующая линия в стиле Murkoff / VHS */
+        .scanline-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0, 0, 0, 0.25) 50%,
+                rgba(0, 0, 0, 0.25)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.55;
+        }
+
+        .glow-purple {
+            box-shadow: 0 0 25px rgba(145, 70, 255, 0.25), inset 0 0 15px rgba(145, 70, 255, 0.1);
+        }
+        .glow-purple:hover {
+            box-shadow: 0 0 35px rgba(145, 70, 255, 0.45), inset 0 0 20px rgba(145, 70, 255, 0.2);
+        }
+
+        .glass-panel {
+            background: rgba(12, 12, 20, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(145, 70, 255, 0.28);
+        }
+
+        /* Падающие снежинки */
+        #snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 998;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: #e0f2fe;
+            user-select: none;
+            text-shadow: 0 0 6px rgba(125, 211, 252, 0.8);
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-20px) translateX(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(50vh) translateX(18px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(105vh) translateX(-12px) rotate(360deg);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050508;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3c1a78;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9146FF;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #bae6fd 45%, #c4b5fd 75%, #9146ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cover-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .cover-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(145, 70, 255, 0.35);
+        }
+
+        /* Лайтбокс для полноразмерного просмотра */
+        #lightbox {
+            transition: opacity 0.25s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-cyber-purple selection:text-white">
+
+    <!-- Сканирующий фоновый оверлей -->
+    <div class="scanline-overlay"></div>
+
+    <!-- Контейнер падающего снега -->
+    <div id="snow-container"></div>
+
+    <!-- Анимированные размытые неоновые и морозные сферы на фоне -->
+    <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-cyber-purple/15 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-cyber-red/10 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="fixed top-[25%] left-[35%] w-[420px] h-[420px] bg-sky-400/10 rounded-full blur-[130px] pointer-events-none"></div>
+
+    <!-- ВЕРХНЯЯ НАВИГАЦИЯ -->
+    <header class="sticky top-0 z-50 w-full glass-panel border-b border-sky-300/30 shadow-lg shadow-cyber-purple/15">
+        <div class="w-full h-[3px] bg-gradient-to-r from-cyber-purple via-sky-300 via-cyber-red via-amber-300 to-cyber-purple opacity-85"></div>
+
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4 relative">
+            <a href="index.html" class="flex items-center gap-2.5 group relative">
+                <div class="relative w-9 h-9 rounded-lg bg-cyber-purple/20 border border-sky-300/50 flex items-center justify-center font-mono font-bold text-cyber-purple group-hover:bg-cyber-purple group-hover:text-white transition-all shadow-md shadow-cyber-purple/30">
+                    <span class="absolute -top-3 -left-2 text-base -rotate-12 select-none pointer-events-none">🎅</span>
+                    P
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-mono font-extrabold tracking-wider text-lg text-white group-hover:text-sky-200 transition-colors flex items-center gap-1.5">
+                        PASHA<span class="text-cyber-purple">SHINE</span><span class="text-xs text-sky-300 font-normal">HUB</span>
+                        <span class="text-sm" title="С Новым Годом!">🎄</span>
+                    </span>
+                    <span class="text-[9px] font-mono text-sky-300/80 tracking-widest uppercase">❄️ Winter Protocol 2026 🦌</span>
+                </div>
+            </a>
+
+            <nav class="flex flex-wrap items-center justify-center gap-2">
+                <a href="index.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:border-sky-300/60 hover:text-white transition-all active:scale-95">
+                    ❄️ Главная Хаба
+                </a>
+                <a href="invasion.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-red/20 text-cyber-red border border-cyber-red/60 hover:bg-cyber-red hover:text-white shadow-sm shadow-cyber-red/30 transition-all active:scale-95">
+                    Каталог вторжения 🔪
+                </a>
+                <a href="trials.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-purple/20 text-cyber-red border border-cyber-purple/60 hover:bg-cyber-purple hover:text-white shadow-sm shadow-cyber-red/30 transition-all active:scale-95">
+                    Будущие испытания
+                </a>
+                <a href="catalogs.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:border-sky-300/60 hover:text-white transition-all active:scale-95">
+                    Игровые каталоги
+                </a>
+                <a href="covers.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-purple/25 text-white border border-sky-300/60 shadow-sm shadow-sky-400/30 transition-all hover:bg-cyber-purple hover:shadow-lg hover:shadow-cyber-purple/40 active:scale-95">
+                    🖼️ Обложки стримов
+                </a>
+                <a href="wishlist.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:border-sky-300/60 hover:text-white transition-all active:scale-95">
+                    🎁 Желаемое
+                </a>
+                <a href="donate.html" class="px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold tracking-wider bg-gradient-to-r from-cyber-purple to-indigo-600 text-white border border-sky-300/60 hover:brightness-110 hover:shadow-lg hover:shadow-cyber-purple/50 transition-all active:scale-95">
+                    🦌 Меценаты
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main id="page-content" class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col gap-6">
+
+        <!-- Заголовок раздела -->
+        <div class="glass-panel rounded-2xl p-6 border border-sky-300/40 glow-purple text-center relative">
+            <div class="flex items-center justify-center gap-2 text-xs font-mono text-sky-300 mb-2">
+                <span>🖼️</span>
+                <span>АРХИВ ГРАФИКИ И ОФОРМЛЕНИЯ КАНАЛА</span>
+                <span>🎬</span>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-2 gradient-text">
+                Обложки к стримам PashaShine
+            </h1>
+            <p class="text-xs md:text-sm text-cyber-muted max-w-xl mx-auto">
+                Нажми на любую обложку, чтобы открыть её в полном размере (100% оригинал) или скачать.
+            </p>
+
+            <!-- Фильтр по категориям (опционально) -->
+            <div id="filter-bar" class="flex flex-wrap items-center justify-center gap-2 mt-4">
+                <button onclick="filterCovers('all', this)" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase bg-cyber-purple text-white border border-cyber-purpleGlow transition-all">
+                    Все (<span id="count-all">0</span>)
+                </button>
+                <button onclick="filterCovers('outlast', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:text-white transition-all">
+                    The Outlast Trials
+                </button>
+                <button onclick="filterCovers('horror', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:text-white transition-all">
+                    Хорроры / Прохождения
+                </button>
+                <button onclick="filterCovers('other', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:text-white transition-all">
+                    Ивенты / Разное
+                </button>
+            </div>
+        </div>
+
+        <!-- Сетка обложек (16:9 полноразмерные превью) -->
+        <div id="covers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Карточки рендерятся автоматически из массива streamCovers внизу скрипта -->
+        </div>
+
+    </main>
+
+    <!-- ПОЛНОРАЗМЕРНЫЙ ЛАЙТБОКС (МОДАЛКА НА ВЕСЬ ЭКРАН) -->
+    <div id="lightbox" class="fixed inset-0 z-[1000] bg-black/95 backdrop-blur-xl hidden flex-col items-center justify-center p-4" onclick="closeLightbox(event)">
+        <!-- Верхняя панель управления лайтбокса -->
+        <div class="w-full max-w-6xl flex items-center justify-between gap-4 mb-3 px-2" onclick="event.stopPropagation()">
+            <div class="flex flex-col">
+                <h3 id="lb-title" class="text-sm md:text-base font-bold text-white font-mono">Название обложки</h3>
+                <span id="lb-meta" class="text-xs text-sky-300 font-mono">1920 × 1080 • Full HD</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <a id="lb-download" href="#" download target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold uppercase bg-cyber-purple text-white border border-cyber-purpleGlow hover:bg-cyber-purpleGlow transition-all flex items-center gap-1.5">
+                    ⬇ Открыть оригинал
+                </a>
+                <button onclick="closeLightbox()" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold uppercase bg-cyber-red/20 text-cyber-red border border-cyber-red/60 hover:bg-cyber-red hover:text-white transition-all">
+                    ✕ Закрыть (ESC)
+                </button>
+            </div>
+        </div>
+
+        <!-- Контейнер полноразмерного изображения -->
+        <div class="relative max-w-[95vw] max-h-[82vh] flex items-center justify-center" onclick="event.stopPropagation()">
+            <!-- Кнопка Назад -->
+            <button onclick="prevCover()" class="absolute left-2 md:-left-12 z-10 w-10 h-10 rounded-full bg-cyber-card/90 border border-cyber-purple text-white font-mono font-bold hover:bg-cyber-purple transition-all flex items-center justify-center shadow-lg">
+                ‹
+            </button>
+
+            <img id="lb-img" src="" alt="Full Cover" class="max-w-full max-h-[82vh] object-contain rounded-xl border border-cyber-purple/50 shadow-2xl shadow-cyber-purple/30 select-none">
+
+            <!-- Кнопка Вперёд -->
+            <button onclick="nextCover()" class="absolute right-2 md:-right-12 z-10 w-10 h-10 rounded-full bg-cyber-card/90 border border-cyber-purple text-white font-mono font-bold hover:bg-cyber-purple transition-all flex items-center justify-center shadow-lg">
+                ›
+            </button>
+        </div>
+    </div>
+
+    <!-- Футер страницы -->
+    <footer class="w-full mt-auto border-t border-sky-300/20 bg-cyber-bg/90 py-6 text-center text-xs font-mono text-cyber-muted relative">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center gap-3">
+            <div>
+                ❄️ © 2026 <span class="text-white font-bold">PashaShineHub</span>. Все права защищены Murkoff Corporation. 🎄
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-5">
+                <a href="https://www.twitch.tv/pashashine" target="_blank" class="hover:text-cyber-purple transition-colors">Twitch</a>
+                <a href="https://discord.gg/pashashine" target="_blank" class="hover:text-cyber-purple transition-colors">Discord</a>
+                <a href="https://t.me/pasha_shine" target="_blank" class="hover:text-cyber-purple transition-colors">Telegram</a>
+                <a href="https://www.youtube.com/@PashaShine" target="_blank" class="hover:text-cyber-purple transition-colors">YouTube</a>
+                <a href="https://www.tiktok.com/@pashashine" target="_blank" class="hover:text-cyber-purple transition-colors">TikTok</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Общий плеер + бесшовная навигация -->
+    <script src="hub-player.js"></script>
+
+    <script>
+        // =========================================================================
+        // СПИСОК ТВОИХ ОБЛОЖЕК — ПРОСТО ДОБАВЛЯЙ СЮДА СВОИ ФАЙЛЫ ИЛИ ССЫЛКИ
+        // =========================================================================
+        const streamCovers = [
+            {
+                title: "The Outlast Trials — Вторжение 2.0",
+                category: "outlast",
+                tag: "OUTLAST TRIALS",
+                resolution: "1920 × 1080",
+                // Укажи путь к своему файлу, например: "covers/outlast-invasion.jpg" или прямую ссылку
+                src: "https://placehold.co/1920x1080/0c0c14/9146FF?text=COVER+1:+THE+OUTLAST+TRIALS+(1920x1080)"
+            },
+            {
+                title: "The Outlast Trials — Сезон 7 • GOLD I",
+                category: "outlast",
+                tag: "OUTLAST TRIALS",
+                resolution: "1920 × 1080",
+                src: "https://placehold.co/1920x1080/1a0609/ff334b?text=COVER+2:+SEASON+7+GOLD+I+(1920x1080)"
+            },
+            {
+                title: "Alien: Isolation — Сложность Hard",
+                category: "horror",
+                tag: "HORROR",
+                resolution: "1920 × 1080",
+                src: "https://placehold.co/1920x1080/0c0c14/00ff66?text=COVER+3:+ALIEN+ISOLATION+(1920x1080)"
+            },
+            {
+                title: "Зимний стрим / Новогодний ивент",
+                category: "other",
+                tag: "EVENT",
+                resolution: "1920 × 1080",
+                src: "https://placehold.co/1920x1080/0c0c14/7dd3fc?text=COVER+4:+WINTER+STREAM+(1920x1080)"
+            }
+        ];
+
+        let currentList = [...streamCovers];
+        let currentIndex = 0;
+
+        function renderCovers(list) {
+            const grid = document.getElementById('covers-grid');
+            grid.innerHTML = '';
+
+            list.forEach((cover, idx) => {
+                const card = document.createElement('div');
+                card.className = 'cover-card glass-panel rounded-2xl overflow-hidden border border-cyber-purple/35 group cursor-pointer flex flex-col';
+                card.onclick = () => openLightbox(idx);
+
+                card.innerHTML = `
+                    <div class="relative aspect-video w-full bg-black overflow-hidden">
+                        <img src="${cover.src}" alt="${cover.title}" loading="lazy"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cyber-bg via-transparent to-transparent opacity-60"></div>
+                        <span class="absolute top-3 left-3 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/80 text-sky-300 border border-sky-300/40 backdrop-blur-md">
+                            ${cover.tag}
+                        </span>
+                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-cyber-purple/90 text-white opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+                            🔍 На весь экран
+                        </span>
+                    </div>
+                    <div class="p-4 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <h2 class="text-sm font-bold text-white truncate group-hover:text-sky-300 transition-colors">${cover.title}</h2>
+                            <span class="text-[11px] font-mono text-cyber-muted">${cover.resolution}</span>
+                        </div>
+                        <a href="${cover.src}" target="_blank" onclick="event.stopPropagation()" title="Открыть файл в новой вкладке"
+                           class="shrink-0 px-2.5 py-1.5 rounded-lg bg-cyber-card border border-cyber-purple/50 text-cyber-purple hover:bg-cyber-purple hover:text-white text-xs font-mono font-bold transition-all">
+                            ↗
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCovers(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-cyber-purple', 'text-white', 'border-cyber-purpleGlow');
+                b.classList.add('bg-cyber-card', 'text-cyber-muted', 'border-cyber-border/70');
+            });
+            btn.classList.remove('bg-cyber-card', 'text-cyber-muted', 'border-cyber-border/70');
+            btn.classList.add('bg-cyber-purple', 'text-white', 'border-cyber-purpleGlow');
+
+            currentList = category === 'all'
+                ? [...streamCovers]
+                : streamCovers.filter(c => c.category === category);
+
+            renderCovers(currentList);
+        }
+
+        function openLightbox(index) {
+            currentIndex = index;
+            updateLightbox();
+            const lb = document.getElementById('lightbox');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event) {
+            if (event && event.target !== document.getElementById('lightbox')) return;
+            const lb = document.getElementById('lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightbox() {
+            const item = currentList[currentIndex];
+            if (!item) return;
+            document.getElementById('lb-img').src = item.src;
+            document.getElementById('lb-title').textContent = item.title;
+            document.getElementById('lb-meta').textContent = `${item.tag} • ${item.resolution} • ${currentIndex + 1} из ${currentList.length}`;
+            document.getElementById('lb-download').href = item.src;
+        }
+
+        function nextCover() {
+            currentIndex = (currentIndex + 1) % currentList.length;
+            updateLightbox();
+        }
+
+        function prevCover() {
+            currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+            updateLightbox();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const lb = document.getElementById('lightbox');
+            if (lb.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextCover();
+            if (e.key === 'ArrowLeft') prevCover();
+        });
+
+        // Инициализация
+        document.getElementById('count-all').textContent = streamCovers.length;
+        renderCovers(currentList);
+
+        // Лёгкий фоновый снегопад
+        (function initSnowfall() {
+            const container = document.getElementById('snow-container');
+            if (!container) return;
+            const flakes = ['❄', '❅', '❆', '•'];
+            const count = 24;
+
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 10 + 9) + 'px';
+                flake.style.opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
+                flake.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                flake.style.animationDelay = '-' + (Math.random() * 15) + 's';
+                container.appendChild(flake);
+            }
+        })();
+    </script>
+</body>
+</html>
