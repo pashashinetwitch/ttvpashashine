@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
     <title>PashaShineHub — Галерея обложек стримов</title>
     <!-- Подключение Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,6 +137,15 @@
             box-shadow: 0 12px 32px rgba(145, 70, 255, 0.35);
         }
 
+        /* Пульсирующий скелетон пока картинка грузится */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.45; }
+            50% { opacity: 0.9; }
+        }
+        .img-skeleton {
+            animation: pulseGlow 1.6s ease-in-out infinite;
+        }
+
         /* Лайтбокс для полноразмерного просмотра */
         #lightbox {
             transition: opacity 0.25s ease;
@@ -203,7 +213,7 @@
     <!-- ОСНОВНОЙ КОНТЕНТ -->
     <main id="page-content" class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col gap-6">
 
-        <!-- Заголовок раздела -->
+        <!-- Заголовок раздела (без вкладок-фильтров) -->
         <div class="glass-panel rounded-2xl p-6 border border-sky-300/40 glow-purple text-center relative">
             <div class="flex items-center justify-center gap-2 text-xs font-mono text-sky-300 mb-2">
                 <span>🖼️</span>
@@ -216,28 +226,10 @@
             <p class="text-xs md:text-sm text-cyber-muted max-w-xl mx-auto">
                 Нажми на любую обложку, чтобы открыть её в полном размере (100% оригинал) или скачать.
             </p>
-
-            <!-- Фильтр по категориям (опционально) -->
-            <div id="filter-bar" class="flex flex-wrap items-center justify-center gap-2 mt-4">
-                <button onclick="filterCovers('all', this)" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase bg-cyber-purple text-white border border-cyber-purpleGlow transition-all">
-                    Все (<span id="count-all">0</span>)
-                </button>
-                <button onclick="filterCovers('outlast', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:text-white transition-all">
-                    The Outlast Trials
-                </button>
-                <button onclick="filterCovers('horror', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:text-white transition-all">
-                    Хорроры / Прохождения
-                </button>
-                <button onclick="filterCovers('other', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase bg-cyber-card text-cyber-muted border border-cyber-border/70 hover:text-white transition-all">
-                    Ивенты / Разное
-                </button>
-            </div>
         </div>
 
-        <!-- Сетка обложек (16:9 полноразмерные превью) -->
-        <div id="covers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Карточки рендерятся автоматически из массива streamCovers внизу скрипта -->
-        </div>
+        <!-- Сетка обложек -->
+        <div id="covers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
     </main>
 
@@ -247,10 +239,10 @@
         <div class="w-full max-w-6xl flex items-center justify-between gap-4 mb-3 px-2" onclick="event.stopPropagation()">
             <div class="flex flex-col">
                 <h3 id="lb-title" class="text-sm md:text-base font-bold text-white font-mono">Название обложки</h3>
-                <span id="lb-meta" class="text-xs text-sky-300 font-mono">1920 × 1080 • Full HD</span>
+                <span id="lb-meta" class="text-xs text-sky-300 font-mono">100% оригинал</span>
             </div>
             <div class="flex items-center gap-2">
-                <a id="lb-download" href="#" download target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold uppercase bg-cyber-purple text-white border border-cyber-purpleGlow hover:bg-cyber-purpleGlow transition-all flex items-center gap-1.5">
+                <a id="lb-download" href="#" target="_blank" rel="noreferrer noopener" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold uppercase bg-cyber-purple text-white border border-cyber-purpleGlow hover:bg-cyber-purpleGlow transition-all flex items-center gap-1.5">
                     ⬇ Открыть оригинал
                 </a>
                 <button onclick="closeLightbox()" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold uppercase bg-cyber-red/20 text-cyber-red border border-cyber-red/60 hover:bg-cyber-red hover:text-white transition-all">
@@ -266,7 +258,7 @@
                 ‹
             </button>
 
-            <img id="lb-img" src="" alt="Full Cover" class="max-w-full max-h-[82vh] object-contain rounded-xl border border-cyber-purple/50 shadow-2xl shadow-cyber-purple/30 select-none">
+            <img id="lb-img" src="" referrerpolicy="no-referrer" alt="Full Cover" class="max-w-full max-h-[82vh] object-contain rounded-xl border border-cyber-purple/50 shadow-2xl shadow-cyber-purple/30 select-none">
 
             <!-- Кнопка Вперёд -->
             <button onclick="nextCover()" class="absolute right-2 md:-right-12 z-10 w-10 h-10 rounded-full bg-cyber-card/90 border border-cyber-purple text-white font-mono font-bold hover:bg-cyber-purple transition-all flex items-center justify-center shadow-lg">
@@ -298,83 +290,122 @@
         const streamCovers = [
             {
                 title: "Обложка к стриму #01",
-                category: "other",
                 tag: "STREAM COVER",
                 resolution: "100% оригинал",
                 src: "https://lostpix.com/img/2026-12/12/eovctzev18lroyj58ynhw0qm8.jpg"
             },
             {
                 title: "Обложка к стриму #02",
-                category: "other",
                 tag: "STREAM COVER",
                 resolution: "100% оригинал",
                 src: "https://lostpix.com/img/2026-12/12/1ndbir60ovkdcb1h5w9u15oxq.jpg"
             },
             {
                 title: "Обложка к стриму #03",
-                category: "other",
                 tag: "STREAM COVER",
                 resolution: "100% оригинал",
                 src: "https://lostpix.com/img/2026-12/12/eh9ew6evprbmopuldi5wlk4j7.png"
             },
             {
                 title: "Обложка к стриму #04",
-                category: "other",
                 tag: "STREAM COVER",
                 resolution: "100% оригинал",
                 src: "https://lostpix.com/img/2026-12/12/kj48z0dprxjtc3udeizi1of4u.png"
             },
             {
                 title: "Обложка к стриму #05",
-                category: "other",
                 tag: "STREAM COVER",
                 resolution: "100% оригинал",
                 src: "https://lostpix.com/img/2026-12/12/jiaxcg4otayrfk6p89mq6kv9i.png"
             },
             {
                 title: "Обложка к стриму #06",
-                category: "other",
                 tag: "STREAM COVER",
                 resolution: "100% оригинал",
                 src: "https://lostpix.com/img/2026-12/12/1cw94mubliwp132cne858jc9k.png"
             },
             {
                 title: "Обложка к стриму #07",
-                category: "other",
                 tag: "STREAM COVER",
                 resolution: "100% оригинал",
                 src: "https://lostpix.com/img/2026-12/12/txwc4cm9a5hkfxvtp8gsfzs72.png"
             },
             {
                 title: "Обложка к стриму #08",
-                category: "other",
                 tag: "STREAM COVER",
                 resolution: "100% оригинал",
                 src: "https://lostpix.com/img/2026-12/12/8orl9kxk3xeodlm045mjcsw9f.png"
             }
         ];
 
-        let currentList = [...streamCovers];
         let currentIndex = 0;
 
-        function renderCovers(list) {
+        // Умная загрузка картинки с автоповторами (если хостинг отдал 429 / таймаут / блокировку реферера)
+        function loadWithRetry(imgEl, skeletonEl, statusEl, originalUrl, attempt = 0) {
+            const maxAttempts = 4;
+            const urlToTry = attempt === 0
+                ? originalUrl
+                : `${originalUrl}${originalUrl.includes('?') ? '&' : '?'}retry=${attempt}_${Date.now()}`;
+
+            imgEl.onload = () => {
+                imgEl.classList.remove('opacity-0');
+                imgEl.classList.add('opacity-100');
+                if (skeletonEl) skeletonEl.remove();
+                if (statusEl) statusEl.remove();
+            };
+
+            imgEl.onerror = () => {
+                if (attempt < maxAttempts) {
+                    if (statusEl) {
+                        statusEl.textContent = `Повторная загрузка (${attempt + 1}/${maxAttempts})...`;
+                    }
+                    setTimeout(() => {
+                        loadWithRetry(imgEl, skeletonEl, statusEl, originalUrl, attempt + 1);
+                    }, 900 * (attempt + 1));
+                } else {
+                    if (skeletonEl) skeletonEl.classList.remove('img-skeleton');
+                    if (statusEl) {
+                        statusEl.innerHTML = `
+                            <span class="text-cyber-red block mb-2">Не удалось загрузить превью</span>
+                            <button type="button" class="px-3 py-1 rounded-lg bg-cyber-purple text-white text-[11px] font-mono font-bold hover:bg-cyber-purpleGlow transition-all">
+                                ↻ Повторить
+                            </button>
+                        `;
+                        const btn = statusEl.querySelector('button');
+                        btn.onclick = (e) => {
+                            e.stopPropagation();
+                            statusEl.textContent = 'Загрузка...';
+                            loadWithRetry(imgEl, skeletonEl, statusEl, originalUrl, 0);
+                        };
+                    }
+                }
+            };
+
+            imgEl.src = urlToTry;
+        }
+
+        function renderCovers() {
             const grid = document.getElementById('covers-grid');
             grid.innerHTML = '';
 
-            list.forEach((cover, idx) => {
+            streamCovers.forEach((cover, idx) => {
                 const card = document.createElement('div');
                 card.className = 'cover-card glass-panel rounded-2xl overflow-hidden border border-cyber-purple/35 group cursor-pointer flex flex-col';
                 card.onclick = () => openLightbox(idx);
 
                 card.innerHTML = `
-                    <div class="relative aspect-video w-full bg-black overflow-hidden">
-                        <img src="${cover.src}" alt="${cover.title}" loading="lazy"
-                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-cyber-bg via-transparent to-transparent opacity-60"></div>
-                        <span class="absolute top-3 left-3 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/80 text-sky-300 border border-sky-300/40 backdrop-blur-md">
+                    <div class="relative aspect-video w-full bg-[#090910] overflow-hidden">
+                        <div class="skeleton-layer img-skeleton absolute inset-0 bg-gradient-to-br from-cyber-purple/15 via-cyber-card to-sky-400/10"></div>
+                        <div class="status-layer absolute inset-0 flex flex-col items-center justify-center text-center p-3 text-xs font-mono text-sky-300/80 z-10">
+                            Загрузка обложки...
+                        </div>
+                        <img alt="${cover.title}" referrerpolicy="no-referrer" decoding="async"
+                             class="cover-img w-full h-full object-cover opacity-0 transition-all duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cyber-bg via-transparent to-transparent opacity-60 pointer-events-none"></div>
+                        <span class="absolute top-3 left-3 z-20 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/80 text-sky-300 border border-sky-300/40 backdrop-blur-md">
                             ${cover.tag}
                         </span>
-                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-cyber-purple/90 text-white opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+                        <span class="absolute bottom-3 right-3 z-20 px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-cyber-purple/90 text-white opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
                             🔍 На весь экран
                         </span>
                     </div>
@@ -383,29 +414,24 @@
                             <h2 class="text-sm font-bold text-white truncate group-hover:text-sky-300 transition-colors">${cover.title}</h2>
                             <span class="text-[11px] font-mono text-cyber-muted">${cover.resolution}</span>
                         </div>
-                        <a href="${cover.src}" target="_blank" onclick="event.stopPropagation()" title="Открыть файл в новой вкладке"
+                        <a href="${cover.src}" target="_blank" rel="noreferrer noopener" onclick="event.stopPropagation()" title="Открыть файл в новой вкладке"
                            class="shrink-0 px-2.5 py-1.5 rounded-lg bg-cyber-card border border-cyber-purple/50 text-cyber-purple hover:bg-cyber-purple hover:text-white text-xs font-mono font-bold transition-all">
                             ↗
                         </a>
                     </div>
                 `;
+
                 grid.appendChild(card);
+
+                const imgEl = card.querySelector('.cover-img');
+                const skeletonEl = card.querySelector('.skeleton-layer');
+                const statusEl = card.querySelector('.status-layer');
+
+                // Небольшая лесенка по 120мс, чтобы не душить хостинг 8 одновременными запросами
+                setTimeout(() => {
+                    loadWithRetry(imgEl, skeletonEl, statusEl, cover.src, 0);
+                }, idx * 120);
             });
-        }
-
-        function filterCovers(category, btn) {
-            document.querySelectorAll('.filter-btn').forEach(b => {
-                b.classList.remove('bg-cyber-purple', 'text-white', 'border-cyber-purpleGlow');
-                b.classList.add('bg-cyber-card', 'text-cyber-muted', 'border-cyber-border/70');
-            });
-            btn.classList.remove('bg-cyber-card', 'text-cyber-muted', 'border-cyber-border/70');
-            btn.classList.add('bg-cyber-purple', 'text-white', 'border-cyber-purpleGlow');
-
-            currentList = category === 'all'
-                ? [...streamCovers]
-                : streamCovers.filter(c => c.category === category);
-
-            renderCovers(currentList);
         }
 
         function openLightbox(index) {
@@ -426,21 +452,23 @@
         }
 
         function updateLightbox() {
-            const item = currentList[currentIndex];
+            const item = streamCovers[currentIndex];
             if (!item) return;
-            document.getElementById('lb-img').src = item.src;
+            const lbImg = document.getElementById('lb-img');
+            lbImg.referrerPolicy = 'no-referrer';
+            lbImg.src = item.src;
             document.getElementById('lb-title').textContent = item.title;
-            document.getElementById('lb-meta').textContent = `${item.tag} • ${item.resolution} • ${currentIndex + 1} из ${currentList.length}`;
+            document.getElementById('lb-meta').textContent = `${item.tag} • ${item.resolution} • ${currentIndex + 1} из ${streamCovers.length}`;
             document.getElementById('lb-download').href = item.src;
         }
 
         function nextCover() {
-            currentIndex = (currentIndex + 1) % currentList.length;
+            currentIndex = (currentIndex + 1) % streamCovers.length;
             updateLightbox();
         }
 
         function prevCover() {
-            currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+            currentIndex = (currentIndex - 1 + streamCovers.length) % streamCovers.length;
             updateLightbox();
         }
 
@@ -453,8 +481,7 @@
         });
 
         // Инициализация
-        document.getElementById('count-all').textContent = streamCovers.length;
-        renderCovers(currentList);
+        renderCovers();
 
         // Лёгкий фоновый снегопад
         (function initSnowfall() {
