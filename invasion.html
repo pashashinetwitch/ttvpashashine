@@ -38,7 +38,7 @@
             color: var(--text-main);
             font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            padding: 24px 18px 48px;
+            padding: 0 0 48px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -63,6 +63,108 @@
             opacity: 0.45;
         }
 
+        /* --- Навбар --- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            width: 100%;
+            background: rgba(10, 6, 12, 0.84);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 51, 75, 0.28);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+        }
+
+        .header-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 12px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.95em;
+            letter-spacing: 0.06em;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .brand-badge {
+            font-size: 0.72em;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(255, 51, 75, 0.18);
+            border: 1px solid rgba(255, 51, 75, 0.45);
+            color: var(--red-bright);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        .nav-default {
+            background: #12090c;
+            color: #94a3b8;
+            border: 1px solid rgba(255, 51, 75, 0.22);
+        }
+        .nav-default:hover {
+            color: #fff;
+            border-color: rgba(255, 51, 75, 0.6);
+        }
+
+        .nav-invasion-active {
+            background: rgba(255, 51, 75, 0.22);
+            color: #ff6677;
+            border: 1px solid rgba(255, 51, 75, 0.7);
+            box-shadow: 0 0 14px rgba(255, 51, 75, 0.3);
+        }
+        .nav-invasion-active:hover {
+            background: #ff334b;
+            color: #fff;
+        }
+
+        .nav-donate {
+            background: linear-gradient(90deg, #9146FF, #4f46e5);
+            color: #fff;
+            border: 1px solid rgba(125, 211, 252, 0.55);
+        }
+        .nav-donate:hover {
+            filter: brightness(1.12);
+            box-shadow: 0 0 18px rgba(145, 70, 255, 0.5);
+        }
+
         a {
             color: var(--red-neon);
             text-decoration: none;
@@ -75,11 +177,11 @@
         .container {
             width: 100%;
             max-width: 1240px;
+            padding: 24px 18px 0;
             position: relative;
             z-index: 2;
         }
 
-        /* Верхняя панель навигации */
         .top-bar {
             display: flex;
             flex-wrap: wrap;
@@ -132,7 +234,7 @@
             border: 1px solid var(--border-red);
             box-shadow:
                 0 12px 32px rgba(0, 0, 0, 0.55),
-                0 0 22px rgba(255, 51, 51, 0.18),
+                0 0 22px rgba(255, 51, 75, 0.18),
                 inset 0 0 14px rgba(255, 51, 75, 0.07);
             border-radius: 16px;
             padding: 26px;
@@ -240,12 +342,12 @@
             box-shadow: 0 0 24px rgba(255, 215, 0, 0.25);
         }
 
-        /* --- Модальное окно --- */
+        /* --- Модальное окно с листалкой --- */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(3, 1, 2, 0.93);
-            backdrop-filter: blur(10px);
+            background: rgba(3, 1, 2, 0.94);
+            backdrop-filter: blur(12px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -258,6 +360,7 @@
             max-width: 92vw;
             max-height: 92vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             animation: modalAppear 0.25s ease;
@@ -268,15 +371,33 @@
             to { transform: scale(1); opacity: 1; }
         }
 
+        .modal-top-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .modal-counter {
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: rgba(255, 51, 75, 0.14);
+            border: 1px solid rgba(255, 51, 75, 0.38);
+            color: #ff6b7c;
+            font-weight: 700;
+        }
+
         .modal-close-btn {
-            position: absolute;
-            top: -46px;
-            right: 0;
             background: rgba(255, 51, 75, 0.16);
             border: 1px solid rgba(255, 51, 75, 0.5);
             border-radius: 8px;
             color: #ff5266;
-            font-size: 1.5em;
+            font-size: 1.4em;
             width: 36px;
             height: 36px;
             cursor: pointer;
@@ -290,69 +411,68 @@
             color: #fff;
         }
 
-        .modal-content-box img {
-            max-width: 100%;
-            max-height: 85vh;
+        .modal-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-stage img {
+            max-width: 88vw;
+            max-height: 82vh;
             object-fit: contain;
             border-radius: 10px;
             border: 2px solid var(--red-neon);
             box-shadow: 0 0 35px rgba(255, 51, 75, 0.55);
             background: #000;
+            user-select: none;
         }
 
-        /* --- Стили плеера хаба (если hub-player.js не создал свой UI или в дополнение к нему) --- */
-        .hub-player-dock {
-            position: fixed;
-            bottom: 18px;
-            right: 18px;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 14px;
-            border-radius: 14px;
-            background: rgba(14, 6, 9, 0.92);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 51, 75, 0.45);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 51, 75, 0.25);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-        }
-
-        .hub-player-btn {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            border: 1px solid rgba(255, 51, 75, 0.5);
-            background: rgba(255, 51, 75, 0.16);
+        .modal-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(18, 8, 10, 0.9);
+            border: 1px solid rgba(255, 51, 75, 0.65);
             color: #fff;
-            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 22px;
+            font-weight: 800;
             cursor: pointer;
-            display: inline-flex;
+            display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s;
+            box-shadow: 0 0 18px rgba(255, 51, 75, 0.35);
+            transition: all 0.2s ease;
+            z-index: 15;
         }
-        .hub-player-btn:hover {
+        .modal-nav-btn:hover {
             background: var(--red-neon);
-            box-shadow: 0 0 12px rgba(255, 51, 75, 0.6);
+            box-shadow: 0 0 24px rgba(255, 51, 75, 0.7);
+            transform: translateY(-50%) scale(1.06);
+        }
+        .modal-prev {
+            left: -56px;
+        }
+        .modal-next {
+            right: -56px;
         }
 
-        .hub-player-meta {
-            display: flex;
-            flex-direction: column;
-            max-width: 210px;
-        }
-        .hub-player-title {
-            color: #fff;
-            font-weight: 700;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .hub-player-sub {
-            color: var(--text-muted);
-            font-size: 10px;
+        @media (max-width: 768px) {
+            .modal-prev {
+                left: 8px;
+            }
+            .modal-next {
+                right: 8px;
+            }
+            .modal-stage img {
+                max-width: 94vw;
+                max-height: 78vh;
+            }
         }
 
         @media (max-width: 600px) {
@@ -366,21 +486,39 @@
             .image-thumb-wrap {
                 height: 115px;
             }
-            .hub-player-dock {
-                left: 12px;
-                right: 12px;
-                bottom: 12px;
-                justify-content: space-between;
-            }
-            .hub-player-meta {
-                max-width: none;
-                flex: 1;
-            }
         }
     </style>
 </head>
 <body>
     <div class="scanline-overlay"></div>
+
+    <!-- ВЕРХНИЙ НАВБАР -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-link">
+                <span>PASHASHINEHUB</span>
+                <span class="brand-badge">INVASION</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-btn nav-default">
+                    ❄️ Главная Хаба
+                </a>
+                <a href="invasion.html" class="nav-btn nav-invasion-active">
+                    Каталог вторжения 🔪
+                </a>
+                <a href="catalogs.html" class="nav-btn nav-default">
+                    Игровые каталоги
+                </a>
+                <a href="covers.html" class="nav-btn nav-default">
+                    🎁 Обложки
+                </a>
+                <a href="donate.html" class="nav-btn nav-donate">
+                    🦌 Меценаты
+                </a>
+            </nav>
+        </div>
+    </header>
 
     <div class="container">
         <div class="top-bar">
@@ -777,58 +915,82 @@
         </div>
     </div>
 
-    <!-- Модальное окно -->
+    <!-- Модальное окно с листалкой -->
     <div id="galleryModal" class="modal-overlay" onclick="closeOnBg(event)">
-        <div class="modal-content-box">
-            <button class="modal-close-btn" onclick="closeGalleryModal()">×</button>
-            <img id="modalFullImg" src="" alt="Полноразмерное изображение">
+        <div class="modal-content-box" onclick="event.stopPropagation()">
+            <div class="modal-top-bar">
+                <span id="modalCounter" class="modal-counter">1 / 1</span>
+                <button class="modal-close-btn" onclick="closeGalleryModal()" title="Закрыть (ESC)">×</button>
+            </div>
+            <div class="modal-stage">
+                <button class="modal-nav-btn modal-prev" onclick="prevModalImg()" title="Предыдущее фото (←)">‹</button>
+                <img id="modalFullImg" src="" alt="Полноразмерное изображение">
+                <button class="modal-nav-btn modal-next" onclick="nextModalImg()" title="Следующее фото (→)">›</button>
+            </div>
         </div>
     </div>
 
-    <!-- Рабочий плеер: подхватывает треки из hub-player.js / <audio> или позволяет выбрать локальный/потоковый файл -->
-    <div id="hubAudioPlayer" class="hub-player-dock" data-hub-player>
-        <audio id="pashaAudioEl" preload="metadata"></audio>
-        <button id="fpPrevBtn" class="hub-player-btn" onclick="prevTrack()" title="Предыдущий трек">⏮</button>
-        <button id="fpToggleBtn" class="hub-player-btn" onclick="toggleAudioPlay()" title="Play / Pause">▶</button>
-        <button id="fpNextBtn" class="hub-player-btn" onclick="nextTrack()" title="Следующий трек">⏭</button>
-        <div class="hub-player-meta">
-            <span id="fpTrackTitle" class="hub-player-title">PashaShineHub Player</span>
-            <span id="fpStatus" class="hub-player-sub">Нажми ▶ или выбери файл</span>
-        </div>
-        <input id="fpVolume" type="range" min="0" max="1" step="0.05" value="0.6" oninput="setAudioVolume(this.value)" title="Громкость" style="width:68px;accent-color:#ff334b;cursor:pointer;">
-        <label class="hub-player-btn" title="Загрузить свой аудиофайл (MP3/OGG/WAV)" style="cursor:pointer;">
-            🎵
-            <input id="fpFileInput" type="file" accept="audio/*" onchange="loadLocalAudioFile(event)" style="display:none;">
-        </label>
-    </div>
+    <!-- Общий плеер хаба -->
+    <script src="hub-player.js"></script>
 
-    <!-- Общий плеер хаба (если есть рядом на сервере) -->
-    <script src="hub-player.js" onerror="window.__hubPlayerMissing = true"></script>
-
-    <!-- Скрипты -->
+    <!-- Скрипты модалки и листалки -->
     <script>
-        const audioEl = document.getElementById('pashaAudioEl');
-        const fpToggleBtn = document.getElementById('fpToggleBtn');
-        const fpTrackTitle = document.getElementById('fpTrackTitle');
-        const fpStatus = document.getElementById('fpStatus');
-
-        // Сюда можно вписать прямые ссылки на треки или радиопоток, если нужно:
-        // например: { title: "Ambient Track 01", src: "audio/track1.mp3" }
-        const fallbackPlaylist = [];
-        let playlist = [...fallbackPlaylist];
-        let currentTrackIdx = 0;
+        let currentDayImages = [];
+        let currentImgIndex = 0;
 
         function openGalleryModal(imgSrc) {
             const modal = document.getElementById('galleryModal');
             const modalImg = document.getElementById('modalFullImg');
-            if (modal && modalImg) {
-                modalImg.src = imgSrc;
-                modal.style.display = 'flex';
+            if (!modal || !modalImg) return;
+
+            // Собираем все фото из блока того дня, по карточке которого кликнули
+            const clickedCard = event && event.currentTarget ? event.currentTarget : null;
+            const block = clickedCard ? clickedCard.closest('.cyber-block') : null;
+
+            if (block) {
+                const cards = Array.from(block.querySelectorAll('.gallery-card[onclick]'));
+                currentDayImages = cards.map(card => {
+                    const attr = card.getAttribute('onclick') || '';
+                    const match = attr.match(/openGalleryModal\(['"](.+?)['"]\)/);
+                    return match ? match[1] : null;
+                }).filter(Boolean);
+                currentImgIndex = Math.max(0, currentDayImages.indexOf(imgSrc));
+            } else {
+                currentDayImages = [imgSrc];
+                currentImgIndex = 0;
             }
+
+            updateModalView();
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateModalView() {
+            const modalImg = document.getElementById('modalFullImg');
+            const counter = document.getElementById('modalCounter');
+            if (!modalImg || !currentDayImages.length) return;
+
+            modalImg.src = currentDayImages[currentImgIndex];
+            if (counter) {
+                counter.textContent = `${currentImgIndex + 1} / ${currentDayImages.length}`;
+            }
+        }
+
+        function nextModalImg() {
+            if (!currentDayImages.length) return;
+            currentImgIndex = (currentImgIndex + 1) % currentDayImages.length;
+            updateModalView();
+        }
+
+        function prevModalImg() {
+            if (!currentDayImages.length) return;
+            currentImgIndex = (currentImgIndex - 1 + currentDayImages.length) % currentDayImages.length;
+            updateModalView();
         }
 
         function closeGalleryModal() {
             document.getElementById('galleryModal').style.display = 'none';
+            document.body.style.overflow = '';
         }
 
         function closeOnBg(event) {
@@ -837,119 +999,31 @@
             }
         }
 
+        // Управление с клавиатуры (ESC, стрелки влево/вправо)
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeGalleryModal();
-            }
+            const modal = document.getElementById('galleryModal');
+            if (!modal || modal.style.display !== 'flex') return;
+            if (e.key === 'Escape') closeGalleryModal();
+            if (e.key === 'ArrowRight') nextModalImg();
+            if (e.key === 'ArrowLeft') prevModalImg();
         });
 
-        function syncPlayerButtons() {
-            if (!audioEl || !fpToggleBtn) return;
-            fpToggleBtn.textContent = audioEl.paused ? '▶' : '⏸';
-            if (!audioEl.paused) {
-                fpStatus.textContent = 'Играет';
-            } else if (audioEl.src) {
-                fpStatus.textContent = 'Пауза';
-            }
-        }
+        // Свайп на телефоне для листалки
+        let touchStartX = 0;
+        const modalEl = document.getElementById('galleryModal');
+        if (modalEl) {
+            modalEl.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
 
-        function loadTrack(idx, autoPlay = false) {
-            if (!playlist.length || !audioEl) return;
-            currentTrackIdx = (idx + playlist.length) % playlist.length;
-            const track = playlist[currentTrackIdx];
-            audioEl.src = track.src;
-            fpTrackTitle.textContent = track.title || ('Трек #' + (currentTrackIdx + 1));
-            fpStatus.textContent = 'Загрузка...';
-            if (autoPlay) {
-                audioEl.play().catch(() => {
-                    fpStatus.textContent = 'Нажми ▶ для запуска';
-                    syncPlayerButtons();
-                });
-            }
-        }
-
-        function toggleAudioPlay() {
-            if (!audioEl) return;
-            if (!audioEl.src && playlist.length > 0) {
-                loadTrack(currentTrackIdx, true);
-                return;
-            }
-            if (!audioEl.src) {
-                document.getElementById('fpFileInput').click();
-                return;
-            }
-            if (audioEl.paused) {
-                audioEl.play().catch((err) => {
-                    fpStatus.textContent = 'Ошибка воспроизведения';
-                    console.warn(err);
-                });
-            } else {
-                audioEl.pause();
-            }
-        }
-
-        function prevTrack() {
-            if (!playlist.length) return;
-            loadTrack(currentTrackIdx - 1, !audioEl.paused);
-        }
-
-        function nextTrack() {
-            if (!playlist.length) return;
-            loadTrack(currentTrackIdx + 1, !audioEl.paused);
-        }
-
-        function setAudioVolume(val) {
-            if (audioEl) audioEl.volume = Number(val);
-        }
-
-        function loadLocalAudioFile(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file || !audioEl) return;
-            const objectUrl = URL.createObjectURL(file);
-            playlist = [{ title: file.name, src: objectUrl }];
-            currentTrackIdx = 0;
-            loadTrack(0, true);
-        }
-
-        if (audioEl) {
-            audioEl.addEventListener('play', syncPlayerButtons);
-            audioEl.addEventListener('pause', syncPlayerButtons);
-            audioEl.addEventListener('ended', () => {
-                if (playlist.length > 1) {
-                    nextTrack();
-                } else {
-                    syncPlayerButtons();
+            modalEl.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 45) {
+                    if (diff < 0) nextModalImg();
+                    else prevModalImg();
                 }
-            });
-            audioEl.addEventListener('error', () => {
-                fpStatus.textContent = 'Нет аудиофайла / ошибка ссылки';
-                fpToggleBtn.textContent = '▶';
-            });
+            }, { passive: true });
         }
-
-        // Проверяем, подхватил ли hub-player.js готовый плейлист или <audio>
-        window.addEventListener('DOMContentLoaded', () => {
-            if (audioEl) audioEl.volume = 0.6;
-            setTimeout(() => {
-                const externalAudio = Array.from(document.querySelectorAll('audio')).find(a => a.id !== 'pashaAudioEl' && a.src);
-                if (externalAudio && audioEl) {
-                    audioEl.src = externalAudio.src;
-                    fpStatus.textContent = 'Источник из hub-player.js';
-                    return;
-                }
-                if (Array.isArray(window.hubPlaylist) && window.hubPlaylist.length > 0) {
-                    playlist = window.hubPlaylist;
-                    loadTrack(0, false);
-                    fpStatus.textContent = 'Плейлист загружен';
-                    return;
-                }
-                if (playlist.length > 0) {
-                    loadTrack(0, false);
-                } else {
-                    fpStatus.textContent = 'Жмём 🎵 для выбора файла';
-                }
-            }, 250);
-        });
     </script>
 </body>
 </html>
