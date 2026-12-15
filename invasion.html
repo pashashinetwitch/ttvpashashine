@@ -785,20 +785,39 @@
         </div>
     </div>
 
-    <!-- Резервный компактный виджет плеера (если hub-player.js не рендерит свой блок) -->
-    <div id="fallbackPlayer" class="hub-player-dock" style="display: none;">
-        <button id="fpToggleBtn" class="hub-player-btn" onclick="toggleFallbackAudio()" title="Play / Pause">▶</button>
+    <!-- Рабочий плеер: подхватывает треки из hub-player.js / <audio> или позволяет выбрать локальный/потоковый файл -->
+    <div id="hubAudioPlayer" class="hub-player-dock" data-hub-player>
+        <audio id="pashaAudioEl" preload="metadata"></audio>
+        <button id="fpPrevBtn" class="hub-player-btn" onclick="prevTrack()" title="Предыдущий трек">⏮</button>
+        <button id="fpToggleBtn" class="hub-player-btn" onclick="toggleAudioPlay()" title="Play / Pause">▶</button>
+        <button id="fpNextBtn" class="hub-player-btn" onclick="nextTrack()" title="Следующий трек">⏭</button>
         <div class="hub-player-meta">
-            <span class="hub-player-title">PashaShineHub Radio</span>
-            <span id="fpStatus" class="hub-player-sub">Подключение к hub-player.js...</span>
+            <span id="fpTrackTitle" class="hub-player-title">PashaShineHub Player</span>
+            <span id="fpStatus" class="hub-player-sub">Нажми ▶ или выбери файл</span>
         </div>
+        <input id="fpVolume" type="range" min="0" max="1" step="0.05" value="0.6" oninput="setAudioVolume(this.value)" title="Громкость" style="width:68px;accent-color:#ff334b;cursor:pointer;">
+        <label class="hub-player-btn" title="Загрузить свой аудиофайл (MP3/OGG/WAV)" style="cursor:pointer;">
+            🎵
+            <input id="fpFileInput" type="file" accept="audio/*" onchange="loadLocalAudioFile(event)" style="display:none;">
+        </label>
     </div>
 
-    <!-- Общий плеер хаба -->
-    <script src="hub-player.js"></script>
+    <!-- Общий плеер хаба (если есть рядом на сервере) -->
+    <script src="hub-player.js" onerror="window.__hubPlayerMissing = true"></script>
 
     <!-- Скрипты -->
     <script>
+        const audioEl = document.getElementById('pashaAudioEl');
+        const fpToggleBtn = document.getElementById('fpToggleBtn');
+        const fpTrackTitle = document.getElementById('fpTrackTitle');
+        const fpStatus = document.getElementById('fpStatus');
+
+        // Сюда можно вписать прямые ссылки на треки или радиопоток, если нужно:
+        // например: { title: "Ambient Track 01", src: "audio/track1.mp3" }
+        const fallbackPlaylist = [];
+        let playlist = [...fallbackPlaylist];
+        let currentTrackIdx = 0;
+
         function openGalleryModal(imgSrc) {
             const modal = document.getElementById('galleryModal');
             const modalImg = document.getElementById('modalFullImg');
@@ -824,36 +843,113 @@
             }
         });
 
-        // Проверяем, создал ли hub-player.js собственный интерфейс; если нет — показываем аккуратный резервный пульт
+        function syncPlayerButtons() {
+            if (!audioEl || !fpToggleBtn) return;
+            fpToggleBtn.textContent = audioEl.paused ? '▶' : '⏸';
+            if (!audioEl.paused) {
+                fpStatus.textContent = 'Играет';
+            } else if (audioEl.src) {
+                fpStatus.textContent = 'Пауза';
+            }
+        }
+
+        function loadTrack(idx, autoPlay = false) {
+            if (!playlist.length || !audioEl) return;
+            currentTrackIdx = (idx + playlist.length) % playlist.length;
+            const track = playlist[currentTrackIdx];
+            audioEl.src = track.src;
+            fpTrackTitle.textContent = track.title || ('Трек #' + (currentTrackIdx + 1));
+            fpStatus.textContent = 'Загрузка...';
+            if (autoPlay) {
+                audioEl.play().catch(() => {
+                    fpStatus.textContent = 'Нажми ▶ для запуска';
+                    syncPlayerButtons();
+                });
+            }
+        }
+
+        function toggleAudioPlay() {
+            if (!audioEl) return;
+            if (!audioEl.src && playlist.length > 0) {
+                loadTrack(currentTrackIdx, true);
+                return;
+            }
+            if (!audioEl.src) {
+                document.getElementById('fpFileInput').click();
+                return;
+            }
+            if (audioEl.paused) {
+                audioEl.play().catch((err) => {
+                    fpStatus.textContent = 'Ошибка воспроизведения';
+                    console.warn(err);
+                });
+            } else {
+                audioEl.pause();
+            }
+        }
+
+        function prevTrack() {
+            if (!playlist.length) return;
+            loadTrack(currentTrackIdx - 1, !audioEl.paused);
+        }
+
+        function nextTrack() {
+            if (!playlist.length) return;
+            loadTrack(currentTrackIdx + 1, !audioEl.paused);
+        }
+
+        function setAudioVolume(val) {
+            if (audioEl) audioEl.volume = Number(val);
+        }
+
+        function loadLocalAudioFile(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file || !audioEl) return;
+            const objectUrl = URL.createObjectURL(file);
+            playlist = [{ title: file.name, src: objectUrl }];
+            currentTrackIdx = 0;
+            loadTrack(0, true);
+        }
+
+        if (audioEl) {
+            audioEl.addEventListener('play', syncPlayerButtons);
+            audioEl.addEventListener('pause', syncPlayerButtons);
+            audioEl.addEventListener('ended', () => {
+                if (playlist.length > 1) {
+                    nextTrack();
+                } else {
+                    syncPlayerButtons();
+                }
+            });
+            audioEl.addEventListener('error', () => {
+                fpStatus.textContent = 'Нет аудиофайла / ошибка ссылки';
+                fpToggleBtn.textContent = '▶';
+            });
+        }
+
+        // Проверяем, подхватил ли hub-player.js готовый плейлист или <audio>
         window.addEventListener('DOMContentLoaded', () => {
+            if (audioEl) audioEl.volume = 0.6;
             setTimeout(() => {
-                const hasHubPlayerUI = document.querySelector('[data-hub-player], #hub-player, .hub-player, .pasha-player');
-                const fallback = document.getElementById('fallbackPlayer');
-                const status = document.getElementById('fpStatus');
-                if (!hasHubPlayerUI && fallback) {
-                    fallback.style.display = 'flex';
-                    const audioEl = document.querySelector('audio');
-                    if (audioEl && status) {
-                        status.textContent = 'Аудио готово';
-                    } else if (status) {
-                        status.textContent = 'Плеер хаба подключён';
-                    }
+                const externalAudio = Array.from(document.querySelectorAll('audio')).find(a => a.id !== 'pashaAudioEl' && a.src);
+                if (externalAudio && audioEl) {
+                    audioEl.src = externalAudio.src;
+                    fpStatus.textContent = 'Источник из hub-player.js';
+                    return;
+                }
+                if (Array.isArray(window.hubPlaylist) && window.hubPlaylist.length > 0) {
+                    playlist = window.hubPlaylist;
+                    loadTrack(0, false);
+                    fpStatus.textContent = 'Плейлист загружен';
+                    return;
+                }
+                if (playlist.length > 0) {
+                    loadTrack(0, false);
+                } else {
+                    fpStatus.textContent = 'Жмём 🎵 для выбора файла';
                 }
             }, 250);
         });
-
-        function toggleFallbackAudio() {
-            const audioEl = document.querySelector('audio');
-            const btn = document.getElementById('fpToggleBtn');
-            if (!audioEl) return;
-            if (audioEl.paused) {
-                audioEl.play().catch(() => {});
-                if (btn) btn.textContent = '⏸';
-            } else {
-                audioEl.pause();
-                if (btn) btn.textContent = '▶';
-            }
-        }
     </script>
 </body>
 </html>
