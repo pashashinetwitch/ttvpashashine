@@ -1,97 +1,307 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталоги испытаний - PashaShineHouse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            background-color: #050507;
-            color: #e0e0e0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 20px;
+        :root {
+            --bg-dark: #050508;
+            --surface-main: rgba(16, 14, 24, 0.90);
+            --card-bg: rgba(21, 18, 32, 0.94);
+            --card-hover: rgba(29, 22, 46, 0.98);
+            --purple-neon: #9146FF;
+            --purple-bright: #c39bff;
+            --border-purple: rgba(145, 70, 255, 0.38);
+            --green-neon: #00ff66;
+            --green-bg: rgba(11, 37, 18, 0.88);
+            --red-tag: #ff5c70;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
             box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(145, 70, 255, 0.16), transparent 45%),
+                radial-gradient(circle at 82% 85%, rgba(255, 51, 75, 0.08), transparent 45%),
+                linear-gradient(180deg, rgba(5, 5, 8, 0.92) 0%, rgba(7, 6, 12, 0.98) 100%);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0 0 48px;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
         }
 
         a {
-            color: #bf94ff;
+            color: var(--purple-bright);
             text-decoration: none;
+            transition: all 0.2s ease;
         }
         a:hover {
             color: #ffffff;
         }
 
-        .cyber-block {
-            background-color: #101014;
-            border: 1px solid #502099;
-            box-shadow: 0 0 20px rgba(145, 70, 255, 0.3),
-                        inset 0 0 10px rgba(145, 70, 255, 0.05);
-            border-radius: 10px;
-            padding: 25px;
+        /* --- Навбар --- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
             width: 100%;
-            max-width: 1300px;
+            background: rgba(10, 8, 16, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(145, 70, 255, 0.32);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+        }
+
+        .header-inner {
+            max-width: 1320px;
             margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.95em;
+            letter-spacing: 0.06em;
+            color: #fff;
+        }
+
+        .brand-badge {
+            font-size: 0.72em;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(145, 70, 255, 0.2);
+            border: 1px solid rgba(145, 70, 255, 0.5);
+            color: var(--purple-bright);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        .nav-default {
+            background: rgba(20, 18, 30, 0.9);
+            color: #94a3b8;
+            border: 1px solid rgba(145, 70, 255, 0.24);
+        }
+        .nav-default:hover {
+            color: #fff;
+            border-color: rgba(145, 70, 255, 0.65);
+        }
+
+        .nav-catalogs-active {
+            background: rgba(145, 70, 255, 0.24);
+            color: #fff;
+            border: 1px solid rgba(125, 211, 252, 0.65);
+            box-shadow: 0 0 14px rgba(145, 70, 255, 0.35);
+        }
+
+        .nav-invasion {
+            background: rgba(255, 51, 75, 0.16);
+            color: #ff6677;
+            border: 1px solid rgba(255, 51, 75, 0.55);
+        }
+        .nav-invasion:hover {
+            background: #ff334b;
+            color: #fff;
+        }
+
+        .nav-donate {
+            background: linear-gradient(90deg, #9146FF, #4f46e5);
+            color: #fff;
+            border: 1px solid rgba(125, 211, 252, 0.55);
+        }
+        .nav-donate:hover {
+            filter: brightness(1.12);
+            box-shadow: 0 0 18px rgba(145, 70, 255, 0.5);
+        }
+
+        /* --- Основной контейнер --- */
+        .page-wrap {
+            width: 100%;
+            max-width: 1320px;
+            margin: 24px auto 0;
+            padding: 0 20px;
             box-sizing: border-box;
         }
 
-        .cyber-block h2 {
-            color: #c39bff;
-            margin-top: 0;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 1.4em;
-            text-align: center;
-            border-bottom: 1px solid #40197a;
-            padding-bottom: 12px;
-            margin-bottom: 15px;
+        .cyber-block {
+            background: var(--surface-main);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-purple);
+            box-shadow:
+                0 14px 36px rgba(0, 0, 0, 0.6),
+                0 0 24px rgba(145, 70, 255, 0.2),
+                inset 0 0 12px rgba(145, 70, 255, 0.06);
+            border-radius: 16px;
+            padding: 28px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
         }
 
         .back-link {
-            display: inline-block;
-            margin-bottom: 15px;
-            font-size: 0.9em;
-            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #cbd5e1;
+            background: rgba(20, 17, 30, 0.85);
+            border: 1px solid rgba(145, 70, 255, 0.3);
+        }
+        .back-link:hover {
+            color: #fff;
+            border-color: var(--purple-neon);
+            box-shadow: 0 0 14px rgba(145, 70, 255, 0.35);
         }
 
-        /* Сетка для отображения по 4-5 штук в ряд */
+        .summary-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78em;
+            font-weight: 700;
+            color: var(--green-neon);
+            background: var(--green-bg);
+            border: 1px solid rgba(0, 255, 102, 0.5);
+            padding: 6px 14px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+        }
+
+        .cyber-block h2 {
+            color: var(--purple-bright);
+            margin-top: 0;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 1.3em;
+            text-align: center;
+            border-bottom: 1px solid rgba(145, 70, 255, 0.28);
+            padding-bottom: 14px;
+            margin-bottom: 12px;
+            text-shadow: 0 0 14px rgba(145, 70, 255, 0.45);
+        }
+
+        .subtitle-note {
+            font-size: 0.9em;
+            color: var(--text-muted);
+            text-align: center;
+            margin: 0 0 24px;
+        }
+
+        /* --- Сетка каталогов --- */
         .catalog-list {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
             gap: 20px;
         }
 
         .catalog-card {
-            background: #14141c;
-            border: 1px solid #40197a;
-            padding: 15px;
-            border-radius: 6px;
+            background: var(--card-bg);
+            border: 1px solid rgba(145, 70, 255, 0.28);
+            padding: 16px;
+            border-radius: 12px;
             position: relative;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
         }
 
         .catalog-card:hover {
-            border-color: #9146FF;
-            box-shadow: 0 0 15px rgba(145, 70, 255, 0.2);
+            background: var(--card-hover);
+            border-color: var(--purple-neon);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 18px rgba(145, 70, 255, 0.28);
+        }
+
+        .card-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--red-tag);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .card-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #fff;
+            margin: 7px 0 6px;
+            line-height: 1.3;
         }
 
         .img-container {
             width: 100%;
-            background: #000;
-            border: 1px solid #502099;
+            background: #07060b;
+            border: 1px solid rgba(145, 70, 255, 0.35);
             margin: 10px 0;
-            border-radius: 4px;
+            border-radius: 8px;
             overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 8px 0;
+            padding: 10px 0;
             position: relative;
         }
 
@@ -100,410 +310,459 @@
             max-width: 160px;
             height: auto;
             display: block;
-            border-radius: 3px;
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .catalog-card:hover .img-container img {
+            transform: scale(1.04);
         }
 
         .lock-badge {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            background: rgba(11, 37, 18, 0.85);
-            border: 1px solid #00ff66;
-            color: #00ff66;
-            padding: 2px 6px;
+            background: rgba(11, 37, 18, 0.9);
+            border: 1px solid var(--green-neon);
+            color: var(--green-neon);
+            padding: 2px 7px;
+            font-family: 'JetBrains Mono', monospace;
             font-size: 10px;
-            border-radius: 3px;
-            font-weight: bold;
+            border-radius: 5px;
+            font-weight: 700;
+        }
+
+        .card-status-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .done-badge {
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 102, 0.75);
+            color: var(--green-neon);
+            padding: 6px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            background: var(--green-bg);
+            border-radius: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .page-wrap {
+                padding: 0 12px;
+                margin-top: 16px;
+            }
+            .cyber-block {
+                padding: 18px 14px;
+                border-radius: 12px;
+            }
+            .catalog-list {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 14px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="cyber-block">
-        <a href="index.html" class="back-link">← На главную хаба</a>
-        
-        <h2>📋 Каталоги испытаний и их статусы</h2>
-        <p style="font-size: 0.85em; color: #9090a0; text-align: center; margin-top: 0; margin-bottom: 20px;">
-            Все каталоги успешно завершены (100%)
-        </p>
-        
-        <div class="catalog-list">
+    <!-- ВЕРХНИЙ НАВБАР -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-link">
+                <span>PASHASHINEHUB</span>
+                <span class="brand-badge">CATALOGS</span>
+            </a>
 
+            <nav class="nav-links">
+                <a href="index.html" class="nav-btn nav-default">
+                    ❄️ Главная Хаба
+                </a>
+                <a href="invasion.html" class="nav-btn nav-invasion">
+                    Каталог вторжения 🔪
+                </a>
+                <a href="catalogs.html" class="nav-btn nav-catalogs-active">
+                    Игровые каталоги
+                </a>
+                <a href="covers.html" class="nav-btn nav-default">
+                    🎁 Обложки
+                </a>
+                <a href="donate.html" class="nav-btn nav-donate">
+                    🦌 Меценаты
+                </a>
+            </nav>
+        </div>
+    </header>
 
-
-
-
-
-     <!-- Каталог 1 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
-                    </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Проект "Цербер". Сезон 8</div>
-                    <div class="img-container"><img src="cerberus.png" alt=""></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
-                </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
+    <div class="page-wrap">
+        <div class="cyber-block">
+            <div class="top-row">
+                <a href="index.html" class="back-link">← На главную хаба</a>
+                <span class="summary-pill">✓ 22 / 22 ЗАКРЫТО (100%)</span>
             </div>
 
+            <h2>📋 Каталоги испытаний и их статусы</h2>
+            <p class="subtitle-note">
+                Все каталоги успешно завершены (100%)
+            </p>
 
+            <div class="catalog-list">
 
-
-
-
-
-     <!-- Каталог 1 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог </span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                <!-- Каталог -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Проект "Цербер". Сезон 8</div>
+                        <div class="img-container"><img src="cerberus.png" alt=""></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Зима приносит смерть - 26</div>
-                    <div class="img-container"><img src="winter26.png" alt=""></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
-                </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
-
-
-
-
-
-
-
-
-
-            
-      <!-- Каталог 0 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Гайстер 2026</div>
-                    <div class="img-container"><img src="0001.png" alt="Каталог 1"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
                 </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
-            
-            <!-- Каталог 1 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №1</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+
+                <!-- Каталог -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Зима приносит смерть - 26</div>
+                        <div class="img-container"><img src="winter26.png" alt=""></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Сдача крови - 2026</div>
-                    <div class="img-container"><img src="1.png" alt="Каталог 1"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
-                </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
-
-            <!-- Каталог 2 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №2</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Проект "Кладбище". Сезон 7</div>
-                    <div class="img-container"><img src="2.png" alt="Каталог 2"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
                 </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
 
-            <!-- Каталог 3 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №3</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                <!-- Каталог 0 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Гайстер 2026</div>
+                        <div class="img-container"><img src="0001.png" alt="Каталог 1"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Проект "Иуда". Сезон 6</div>
-                    <div class="img-container"><img src="3.png" alt="Каталог 3"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
-                </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
-
-            <!-- Каталог 4 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №4</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Проект "Мессия". Сезон 5</div>
-                    <div class="img-container"><img src="4.png" alt="Каталог 4"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
                 </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
 
-            <!-- Каталог 5 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №5</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                <!-- Каталог 1 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №1</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Сдача крови - 2026</div>
+                        <div class="img-container"><img src="1.png" alt="Каталог 1"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Глубокий ожог - 2025</div>
-                    <div class="img-container"><img src="5.png" alt="Каталог 5"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
-                </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
-
-            <!-- Каталог 6 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №6</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Проект "Диархия". Сезон 4</div>
-                    <div class="img-container"><img src="6.png" alt="Каталог 6"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
                 </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
 
-            <!-- Каталог 7 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №7</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                <!-- Каталог 2 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №2</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Проект "Кладбище". Сезон 7</div>
+                        <div class="img-container"><img src="2.png" alt="Каталог 2"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Прайм-тайм - 2025</div>
-                    <div class="img-container"><img src="7.png" alt="Каталог 7"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
-                </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
-
-            <!-- Каталог 8 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №8</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Проект "Рецидив". Сезон 3</div>
-                    <div class="img-container"><img src="8.png" alt="Каталог 8"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
                 </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
 
-            <!-- Каталог 9 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №9</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                <!-- Каталог 3 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №3</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Проект "Иуда". Сезон 6</div>
+                        <div class="img-container"><img src="3.png" alt="Каталог 3"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Амелия. 2025. Побег.</div>
-                    <div class="img-container"><img src="9.png" alt="Каталог 9"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
-                </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
-
-            <!-- Каталог 10 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №10</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Зима приносит смерть - 2024</div>
-                    <div class="img-container"><img src="10.png" alt="Каталог 10"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
                 </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
 
-            <!-- Каталог 11 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №11</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                <!-- Каталог 4 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №4</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Проект "Мессия". Сезон 5</div>
+                        <div class="img-container"><img src="4.png" alt="Каталог 4"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Проект Breach. Сезон 2</div>
-                    <div class="img-container"><img src="11.png" alt="Каталог 11"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
-                </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
-
-            <!-- Каталог 12 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №12</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Гайстер - 2024</div>
-                    <div class="img-container"><img src="12.png" alt="Каталог 12"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
                 </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
 
-            <!-- Каталог 13 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №13</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                <!-- Каталог 5 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №5</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Глубокий ожог - 2025</div>
+                        <div class="img-container"><img src="5.png" alt="Каталог 5"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Обратный отсчет - 2024</div>
-                    <div class="img-container"><img src="13.png" alt="Каталог 13"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
-                </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
-
-            <!-- Каталог 14 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №14</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Проект "Лупара". Сезон 1</div>
-                    <div class="img-container"><img src="14.png" alt="Каталог 14"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
                 </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
 
-            <!-- Каталог 15 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №15</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                <!-- Каталог 6 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №6</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Проект "Диархия". Сезон 4</div>
+                        <div class="img-container"><img src="6.png" alt="Каталог 6"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Прайм-тайм - 2024</div>
-                    <div class="img-container"><img src="15.png" alt="Каталог 15"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
-                </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
-
-            <!-- Каталог 16 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №16</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Токсический шок. 2024</div>
-                    <div class="img-container"><img src="16.png" alt="Каталог 16"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
                 </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
 
-            <!-- Каталог 17 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №17</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                <!-- Каталог 7 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №7</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Прайм-тайм - 2025</div>
+                        <div class="img-container"><img src="7.png" alt="Каталог 7"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Зима приносит смерть. 2023</div>
-                    <div class="img-container"><img src="17.png" alt="Каталог 17"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
-                </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
-
-            <!-- Каталог 18 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №18</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">Гайстер - 2023</div>
-                    <div class="img-container"><img src="18.png" alt="Каталог 18"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
                 </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
-                </div>
-            </div>
 
-            <!-- Каталог 19 -->
-            <div class="catalog-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 10px; color: #ff5555; text-transform: uppercase; letter-spacing: 1px;">Каталог №19</span>
-                        <span class="lock-badge">🔒 Закрыто</span>
+                <!-- Каталог 8 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №8</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Проект "Рецидив". Сезон 3</div>
+                        <div class="img-container"><img src="8.png" alt="Каталог 8"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
                     </div>
-                    <div style="font-size: 14px; font-weight: bold; color: #fff; margin: 6px 0;">С чистога листа. Приём</div>
-                    <div class="img-container"><img src="19.png" alt="Каталог 19"></div>
-                    <div style="font-size: 11px; color: #b0b0c0; margin-bottom: 10px;">Статус: Все цели закрыты</div>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
+                    </div>
                 </div>
-                <div>
-                    <div style="width: 100%; text-align: center; border: 1px solid #00ff66; color: #00ff66; padding: 4px 0; font-size: 10px; text-transform: uppercase; font-weight: bold; background: #0b2512; border-radius: 3px;">ЗАКРЫТО (100%)</div>
+
+                <!-- Каталог 9 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №9</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Амелия. 2025. Побег.</div>
+                        <div class="img-container"><img src="9.png" alt="Каталог 9"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
+                    </div>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
+                    </div>
                 </div>
+
+                <!-- Каталог 10 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №10</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Зима приносит смерть - 2024</div>
+                        <div class="img-container"><img src="10.png" alt="Каталог 10"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
+                    </div>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
+                    </div>
+                </div>
+
+                <!-- Каталог 11 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №11</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Проект Breach. Сезон 2</div>
+                        <div class="img-container"><img src="11.png" alt="Каталог 11"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
+                    </div>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
+                    </div>
+                </div>
+
+                <!-- Каталог 12 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №12</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Гайстер - 2024</div>
+                        <div class="img-container"><img src="12.png" alt="Каталог 12"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
+                    </div>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
+                    </div>
+                </div>
+
+                <!-- Каталог 13 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №13</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Обратный отсчет - 2024</div>
+                        <div class="img-container"><img src="13.png" alt="Каталог 13"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
+                    </div>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
+                    </div>
+                </div>
+
+                <!-- Каталог 14 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №14</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Проект "Лупара". Сезон 1</div>
+                        <div class="img-container"><img src="14.png" alt="Каталог 14"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
+                    </div>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
+                    </div>
+                </div>
+
+                <!-- Каталог 15 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №15</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Прайм-тайм - 2024</div>
+                        <div class="img-container"><img src="15.png" alt="Каталог 15"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
+                    </div>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
+                    </div>
+                </div>
+
+                <!-- Каталог 16 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №16</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Токсический шок. 2024</div>
+                        <div class="img-container"><img src="16.png" alt="Каталог 16"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
+                    </div>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
+                    </div>
+                </div>
+
+                <!-- Каталог 17 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №17</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Зима приносит смерть. 2023</div>
+                        <div class="img-container"><img src="17.png" alt="Каталог 17"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
+                    </div>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
+                    </div>
+                </div>
+
+                <!-- Каталог 18 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №18</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">Гайстер - 2023</div>
+                        <div class="img-container"><img src="18.png" alt="Каталог 18"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
+                    </div>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
+                    </div>
+                </div>
+
+                <!-- Каталог 19 -->
+                <div class="catalog-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="card-tag">Каталог №19</span>
+                            <span class="lock-badge">🔒 Закрыто</span>
+                        </div>
+                        <div class="card-title">С чистога листа. Приём</div>
+                        <div class="img-container"><img src="19.png" alt="Каталог 19"></div>
+                        <div class="card-status-text">Статус: Все цели закрыты</div>
+                    </div>
+                    <div>
+                        <div class="done-badge">ЗАКРЫТО (100%)</div>
+                    </div>
+                </div>
+
             </div>
-
-
-
-
         </div>
     </div>
 
