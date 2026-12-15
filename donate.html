@@ -6,19 +6,24 @@
     <title>Поддержка меценатов PashaShineHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-deep: #050507;
-            --bg-card: #101014;
-            --accent-primary: #9146FF;
-            --accent-bright: #bf94ff;
-            --danger-primary: #ff334b;
-            --text-main: #e0e0e0;
-            --text-muted: #9090a0;
-            --border-color: #502099;
-            --border-hover: #9146FF;
-            --transition: all 0.3s ease;
+            --bg-dark: #050508;
+            --surface-main: rgba(16, 14, 24, 0.90);
+            --surface-danger: rgba(28, 8, 12, 0.92);
+            --card-bg: rgba(21, 18, 32, 0.94);
+            --card-hover: rgba(29, 22, 46, 0.98);
+            --purple-neon: #9146FF;
+            --purple-bright: #c39bff;
+            --border-purple: rgba(145, 70, 255, 0.38);
+            --sky-ice: #7dd3fc;
+            --red-neon: #ff334b;
+            --red-bright: #ff6677;
+            --green-neon: #00ff66;
+            --gold-neon: #ffb700;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
         }
 
         * {
@@ -26,190 +31,358 @@
         }
 
         body {
-            background-color: var(--bg-deep);
-            background-image: linear-gradient(rgba(5, 5, 8, 0.88), rgba(3, 3, 5, 0.95)), 
-                                url('https://abrakadabra.fun/uploads/posts/2022-02/1645669006_1-abrakadabra-fun-p-fon-dlya-doneishen-alerts-2.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            background-repeat: no-repeat;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(145, 70, 255, 0.16), transparent 45%),
+                radial-gradient(circle at 82% 85%, rgba(255, 51, 75, 0.08), transparent 45%),
+                linear-gradient(180deg, rgba(5, 5, 8, 0.92) 0%, rgba(7, 6, 12, 0.98) 100%);
             color: var(--text-main);
-            font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
+            overflow-x: hidden;
         }
 
         a {
-            color: var(--accent-bright);
+            color: var(--purple-bright);
             text-decoration: none;
-            transition: var(--transition);
+            transition: all 0.2s ease;
         }
         a:hover {
+            color: #ffffff;
+        }
+
+        /* --- ВЕРХНИЙ НАВБАР (единый с остальными страницами хаба) --- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            width: 100%;
+            background: rgba(10, 8, 16, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(145, 70, 255, 0.32);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+        }
+
+        .header-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.95em;
+            letter-spacing: 0.06em;
             color: #fff;
         }
 
-        /* --- Верхняя навигация --- */
-        .top-navbar {
+        .brand-badge {
+            font-size: 0.72em;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(145, 70, 255, 0.2);
+            border: 1px solid rgba(145, 70, 255, 0.5);
+            color: var(--purple-bright);
+        }
+
+        .nav-links {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             justify-content: center;
-            gap: 10px;
-            background-color: #101014;
-            border-bottom: 1px solid #502099;
-            padding: 15px 20px;
-            box-shadow: 0 0 15px rgba(145, 70, 255, 0.3);
-            width: 100%;
-            box-sizing: border-box;
-            z-index: 1000;
+            gap: 8px;
         }
 
         .nav-btn {
-            background: #181820;
-            border: 1px solid #502099;
-            color: #bf94ff;
-            padding: 10px 20px;
-            border-radius: 6px;
-            font-size: 0.9em;
-            font-weight: bold;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            transition: var(--transition);
-            text-align: center;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-btn:active {
+            transform: scale(0.95);
         }
 
-        .nav-btn:hover, .nav-btn.active {
-            background: #9146FF;
+        .nav-default {
+            background: rgba(20, 18, 30, 0.9);
+            color: #94a3b8;
+            border: 1px solid rgba(145, 70, 255, 0.24);
+        }
+        .nav-default:hover {
             color: #fff;
-            border-color: #9146FF;
-            box-shadow: 0 0 10px rgba(145, 70, 255, 0.5);
+            border-color: rgba(145, 70, 255, 0.65);
+        }
+
+        .nav-invasion {
+            background: rgba(255, 51, 75, 0.16);
+            color: #ff6677;
+            border: 1px solid rgba(255, 51, 75, 0.55);
+        }
+        .nav-invasion:hover {
+            background: #ff334b;
+            color: #fff;
+        }
+
+        .nav-donate-active {
+            background: linear-gradient(90deg, #9146FF, #4f46e5);
+            color: #fff;
+            border: 1px solid rgba(125, 211, 252, 0.75);
+            box-shadow: 0 0 16px rgba(145, 70, 255, 0.45);
         }
 
         /* --- Основной контейнер --- */
         .main-layout {
-            max-width: 900px;
+            max-width: 960px;
             width: 100%;
-            margin: 20px auto;
-            padding: 0 15px;
-            box-sizing: border-box;
+            margin: 24px auto 48px;
+            padding: 0 20px;
             flex: 1;
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
 
-        /* --- Кибер-блоки --- */
+        .top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #cbd5e1;
+            background: rgba(20, 17, 30, 0.85);
+            border: 1px solid rgba(145, 70, 255, 0.3);
+        }
+        .back-link:hover {
+            color: #fff;
+            border-color: var(--purple-neon);
+            box-shadow: 0 0 14px rgba(145, 70, 255, 0.35);
+        }
+
+        /* --- Карточки / блоки --- */
         .cyber-block {
-            background-color: #101014;
-            border: 1px solid #502099;
-            box-shadow: 0 0 15px rgba(145, 70, 255, 0.4), inset 0 0 10px rgba(145, 70, 255, 0.1);
-            border-radius: 10px;
-            padding: 20px;
+            background: var(--surface-main);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-purple);
+            box-shadow:
+                0 14px 36px rgba(0, 0, 0, 0.6),
+                0 0 24px rgba(145, 70, 255, 0.18),
+                inset 0 0 12px rgba(145, 70, 255, 0.05);
+            border-radius: 16px;
+            padding: 24px;
         }
 
         .cyber-block h2 {
-            color: #c39bff;
+            color: var(--purple-bright);
             margin-top: 0;
+            font-family: 'JetBrains Mono', monospace;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 1.1em;
+            letter-spacing: 0.08em;
+            font-size: 1.08em;
             text-align: center;
-            border-bottom: 1px solid #40197a;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(145, 70, 255, 0.28);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
         }
 
-        /* --- Блок Монобанки (красный акцент Murkoff) --- */
         .cyber-block.monobank-danger {
-            background-color: #1a080a;
-            border-color: #ff3333;
-            box-shadow: 0 0 15px rgba(255, 51, 51, 0.4), inset 0 0 10px rgba(255, 51, 75, 0.1);
+            background: var(--surface-danger);
+            border-color: rgba(255, 51, 75, 0.6);
+            box-shadow:
+                0 14px 36px rgba(0, 0, 0, 0.65),
+                0 0 24px rgba(255, 51, 75, 0.22);
         }
 
         .cyber-block.monobank-danger h2 {
-            color: #ff6666;
-            border-bottom-color: #7a1919;
+            color: var(--red-bright);
+            border-bottom-color: rgba(255, 51, 75, 0.35);
         }
 
         .bot-reward-card {
-            background: rgba(255, 51, 51, 0.08);
-            border-left: 3px solid #ff3333;
-            padding: 12px 15px;
-            border-radius: 0 6px 6px 0;
+            background: rgba(255, 51, 75, 0.09);
+            border-left: 3px solid var(--red-neon);
+            padding: 13px 16px;
+            border-radius: 0 10px 10px 0;
             margin-bottom: 18px;
             font-size: 0.9em;
-            color: #ffb3bc;
+            color: #fecdd3;
             line-height: 1.6;
         }
 
-        .mono-btn-container {
-            text-align: center;
-            margin-top: 10px;
+        .pay-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
 
         .mono-btn {
-            background: linear-gradient(135deg, #ff3343 0%, #cc1125 100%);
-            border: 1px solid #ff3343;
-            color: white;
-            padding: 12px 26px;
+            background: linear-gradient(135deg, #ff334b 0%, #c81228 100%);
+            border: 1px solid rgba(255, 102, 119, 0.7);
+            color: #fff;
+            padding: 11px 22px;
+            font-family: 'JetBrains Mono', monospace;
             font-weight: 800;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 0 15px rgba(255, 51, 51, 0.5);
-            transition: var(--transition);
-            display: inline-block;
-            text-decoration: none;
-            font-size: 0.9em;
+            letter-spacing: 0.05em;
+            box-shadow: 0 0 16px rgba(255, 51, 75, 0.35);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85em;
         }
-
         .mono-btn:hover {
-            background: linear-gradient(135deg, #ff4d5d 0%, #ff3343 100%);
-            box-shadow: 0 0 25px rgba(255, 51, 51, 0.8);
             transform: translateY(-2px);
+            box-shadow: 0 0 24px rgba(255, 51, 75, 0.6);
             color: #fff;
         }
 
-        .tracker-btn {
-            background: #ece9d8;
-            border: 1px solid #7f9db9;
-            color: #000;
-            font-family: Tahoma, sans-serif;
-            font-size: 0.82em;
-            padding: 4px 12px;
-            border-radius: 3px;
-            cursor: pointer;
-            box-shadow: inset 1px 1px 0 #fff, 1px 1px 2px rgba(0,0,0,0.3);
-            margin-top: 6px;
+        .mono-btn-purple {
+            background: linear-gradient(135deg, #9146FF 0%, #502099 100%);
+            border: 1px solid rgba(195, 155, 255, 0.65);
+            box-shadow: 0 0 16px rgba(145, 70, 255, 0.35);
         }
-        .tracker-btn:hover {
-            background: #f5f3e7;
+        .mono-btn-purple:hover {
+            box-shadow: 0 0 24px rgba(145, 70, 255, 0.6);
         }
 
-        /* --- Топ донатеров сетка --- */
+        /* --- Быстрые пресеты без дублирования платёжек --- */
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .quick-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(145, 70, 255, 0.28);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .quick-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .quick-title {
+            font-weight: 700;
+            color: #fff;
+            font-size: 0.95em;
+        }
+
+        .quick-note {
+            font-size: 0.82em;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .preset-chip {
+            padding: 6px 11px;
+            border-radius: 8px;
+            border: 1px solid rgba(145, 70, 255, 0.35);
+            background: rgba(15, 13, 24, 0.9);
+            color: #e2e8f0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .preset-chip:hover, .preset-chip.active {
+            border-color: var(--sky-ice);
+            background: rgba(145, 70, 255, 0.25);
+            color: #fff;
+        }
+
+        .go-btn {
+            align-self: flex-start;
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(145, 70, 255, 0.55);
+            background: rgba(145, 70, 255, 0.22);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78em;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .go-btn:hover {
+            background: var(--purple-neon);
+        }
+
+        /* --- Топ донатеров --- */
         .top-donators-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 11px;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 12px;
         }
 
         .donator-card {
-            background: #181820;
-            border: 1px solid #40197a;
-            padding: 12px 15px;
-            border-radius: 8px;
-            font-weight: 500;
+            background: var(--card-bg);
+            border: 1px solid rgba(145, 70, 255, 0.3);
+            padding: 13px 16px;
+            border-radius: 10px;
+            font-weight: 600;
             color: #fff;
             text-align: center;
-            transition: var(--transition);
+            transition: all 0.2s ease;
         }
-
         .donator-card:hover {
-            border-color: #9146FF;
-            box-shadow: 0 0 10px rgba(145, 70, 255, 0.4);
+            border-color: var(--purple-neon);
+            box-shadow: 0 0 14px rgba(145, 70, 255, 0.32);
             transform: translateY(-2px);
         }
 
@@ -221,23 +394,30 @@
         }
 
         .history-table th, .history-table td {
-            padding: 10px 14px;
-            border-bottom: 1px solid #40197a;
+            padding: 11px 14px;
+            border-bottom: 1px solid rgba(145, 70, 255, 0.22);
             text-align: left;
         }
 
         .history-table th {
-            color: #c39bff;
+            color: var(--purple-bright);
+            font-family: 'JetBrains Mono', monospace;
             text-transform: uppercase;
-            font-size: 0.85em;
-            letter-spacing: 0.5px;
+            font-size: 0.8em;
+            letter-spacing: 0.05em;
         }
 
         .history-table td {
-            color: #b0b0c0;
+            color: var(--text-muted);
         }
 
-        /* --- Сетки для инфо-блоков --- */
+        .amount-green {
+            color: var(--green-neon) !important;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+        }
+
+        /* --- Нижние сетки --- */
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -248,82 +428,127 @@
             .grid-2 {
                 grid-template-columns: 1fr;
             }
+            .main-layout {
+                padding: 0 14px;
+                margin-top: 16px;
+            }
+            .cyber-block {
+                padding: 18px 15px;
+                border-radius: 12px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Навигация -->
-    <nav class="top-navbar">
-        <a href="index.html" class="nav-btn">Главная</a>
-    </nav>
+    <!-- ВЕРХНИЙ НАВБАР -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand-link">
+                <span>PASHASHINEHUB</span>
+                <span class="brand-badge">DONATE</span>
+            </a>
 
-    <!-- Основной контент -->
-    <div class="main-layout">
+            <nav class="nav-links">
+                <a href="index.html" class="nav-btn nav-default">
+                    ❄️ Главная Хаба
+                </a>
+                <a href="invasion.html" class="nav-btn nav-invasion">
+                    Каталог вторжения 🔪
+                </a>
+                <a href="catalogs.html" class="nav-btn nav-default">
+                    Игровые каталоги
+                </a>
+                <a href="covers.html" class="nav-btn nav-default">
+                    🎁 Обложки
+                </a>
+                <a href="donate.html" class="nav-btn nav-donate-active">
+                    🦌 Меценаты
+                </a>
+            </nav>
+        </div>
+    </header>
 
-        <!-- Блок Монобанки -->
-        <div class="cyber-block monobank-danger">
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="main-layout">
+        <div class="top-row">
+            <a href="index.html" class="back-link">← На главную хаба</a>
+        </div>
+
+        <!-- Основной блок поддержки (без дублирования платёжек) -->
+        <section class="cyber-block monobank-danger">
             <h2>💳 Поддержать стримера</h2>
-            <p class="info-text" style="color: #d0d0d0; font-size: 0.95em; line-height: 1.5; margin-top: 0;">
+            <p style="color: #e2e8f0; font-size: 0.94em; line-height: 1.55; margin-top: 0;">
                 Помощь PashaShineHub. Поддерживая стримера, вы улучшаете качество трансляций и железный сетап. Спасибо вам за помощь!
             </p>
-            
+
             <div class="bot-reward-card">
-                ⚡ <strong>Награда Меценатам:</strong> Каждый вклад вносит прямой вклад в стабильность трансляций. За активную помощь в продлении работы сервера и стримера PashaShine меценаты награждаются <strong>особыми бонусами, эксклюзивным статусом и благодарностью</strong> на канале!<br><br>
-                🌍 <span style="color: #ffcccc;">Карта Monobank доступна в Украине и Европе.</span>
+                ⚡ <strong>Награда Меценатам:</strong> Каждый вклад помогает поддерживать стабильность трансляций и развитие хаба. За активную поддержку меценаты получают <strong>особые бонусы, статус и благодарность</strong> на канале.<br>
+                🌍 <span style="color: #ffe4e6;">Банка Monobank доступна в Украине и Европе.</span>
             </div>
 
-            <div class="mono-btn-container" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-                <a href="https://send.monobank.ua/jar/85ZzRFwoWJ" target="_blank" class="mono-btn">🛡️ Monobank</a>
-                <a href="https://www.donationalerts.com/r/ttvpashashine" target="_blank" class="mono-btn" style="background: linear-gradient(135deg, #9146FF 0%, #502099 100%); border-color: #9146FF;">🛡️ DonationAlerts + Crypto</a>
+            <div class="pay-actions">
+                <a href="https://send.monobank.ua/jar/85ZzRFwoWJ" target="_blank" rel="noreferrer noopener" class="mono-btn">
+                    🛡️ Monobank (UA / EU)
+                </a>
+                <a href="https://www.donationalerts.com/r/ttvpashashine" target="_blank" rel="noreferrer noopener" class="mono-btn mono-btn-purple">
+                    🛡️ DonationAlerts + Crypto
+                </a>
+                <a href="https://new.donatepay.ru/donate/pashashine" target="_blank" rel="noreferrer noopener" class="mono-btn mono-btn-purple">
+                    💸 DonatePay
+                </a>
             </div>
-        </div>
+        </section>
 
-        <!-- РЕТРО-БЛОК В СТИЛЕ ТРЕКЕРА (Пакеты голосов и ГБ) -->
-        <div class="cyber-block" style="border-color: #ffb700; background-color: #0e0d12;">
-            <h2 style="color: #ffb700; border-bottom-color: #5c4300;">🎁 Офшорные пакеты поддержки</h2>
-            
-            <!-- Пакет 1: PayPal / Mono -->
-            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid #ffb700; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-                    <span style="background: #fff; color: #003087; font-weight: 900; font-size: 0.75em; padding: 2px 6px; border-radius: 3px; font-family: sans-serif;">PayPal / Visa</span>
+        <!-- Быстрый выбор суммы без повторяющихся карточек -->
+        <section class="cyber-block" style="border-color: rgba(255, 183, 0, 0.45);">
+            <h2 style="color: var(--gold-neon); border-bottom-color: rgba(255, 183, 0, 0.25);">⚡ Быстрый переход к донату</h2>
+            <div class="quick-grid">
+                <div class="quick-box">
                     <div>
-                        <strong style="color: #fff; font-size: 0.9em;">Monobank & Card</strong>
-                        <span style="font-size: 0.78em; color: #ffb84d; margin-left: 6px;">Оплата UAH/EUR. Рекомендуемый способ.</span>
+                        <div class="quick-head">
+                            <span class="quick-title">Monobank (UAH / EUR)</span>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--gold-neon);">Прямая банка</span>
+                        </div>
+                        <p class="quick-note">Выбери комфортную сумму и перейди в банку:</p>
+                        <div class="preset-row" data-group="mono">
+                            <button type="button" class="preset-chip active" data-val="100₴">100₴</button>
+                            <button type="button" class="preset-chip" data-val="200₴">200₴</button>
+                            <button type="button" class="preset-chip" data-val="500₴">500₴</button>
+                        </div>
                     </div>
+                    <button type="button" class="go-btn" onclick="openPay('https://send.monobank.ua/jar/85ZzRFwoWJ')">
+                        Перейти в Monobank →
+                    </button>
                 </div>
 
-                <form onsubmit="redirectToPay(event, 'https://send.monobank.ua/jar/85ZzRFwoWJ')" style="font-size: 0.84em; color: #ffb84d;">
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; margin-bottom: 8px;">
-                        <label style="cursor: pointer;"><input type="radio" name="p1" checked> <strong>200₴</strong> </label>
-                    </div>
-                    <button type="submit" class="tracker-btn">Отправить донат Monobank</button>
-                </form>
-            </div>
-
-
-   <!-- Пакет 2: ₽ -->
-            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid #ffb700; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-                    <span style="background: #fff; color: #003087; font-weight: 900; font-size: 0.75em; padding: 2px 6px; border-radius: 3px; font-family: sans-serif;">СБП</span>
+                <div class="quick-box">
                     <div>
-                        <strong style="color: #fff; font-size: 0.9em;">+ Visa(MarterCard) RUB</strong>
-                        <span style="font-size: 0.78em; color: #ffb84d; margin-left: 6px;">Дополнительный способ.</span>
+                        <div class="quick-head">
+                            <span class="quick-title">Алерты / Карты / Крипта</span>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--purple-bright);">Алерты на стрим</span>
+                        </div>
+                        <p class="quick-note">Для оповещений на экране и донатов в других валютах:</p>
+                        <div class="preset-row" data-group="alerts">
+                            <button type="button" class="preset-chip active" data-val="100₽">100₽</button>
+                            <button type="button" class="preset-chip" data-val="250₽">250₽</button>
+                            <button type="button" class="preset-chip" data-val="$5">$5</button>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="go-btn" onclick="openPay('https://www.donationalerts.com/r/ttvpashashine')">
+                            DonationAlerts →
+                        </button>
+                        <button type="button" class="go-btn" onclick="openPay('https://new.donatepay.ru/donate/pashashine')">
+                            DonatePay →
+                        </button>
                     </div>
                 </div>
-
-                <form onsubmit="redirectToPay(event, 'https://new.donatepay.ru/donate/pashashine')" style="font-size: 0.84em; color: #ffb84d;">
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; margin-bottom: 8px;">
-                        <label style="cursor: pointer;"><input type="radio" name="p1" checked> <strong>100₽</strong> </label>
-                    </div>
-                    <button type="submit" class="tracker-btn">Отправить донат</button>
-                </form>
             </div>
-        </div>
-
+        </section>
 
         <!-- Топ донатеров -->
-        <div class="cyber-block">
+        <section class="cyber-block">
             <h2>⚡ ТОП ДОНАТЕРОВ ⚡</h2>
             <div class="top-donators-grid">
                 <div class="donator-card">Flent</div>
@@ -331,10 +556,10 @@
                 <div class="donator-card">Ravenous_vest</div>
                 <div class="donator-card">au_hero_wormix_54</div>
             </div>
-        </div>
+        </section>
 
         <!-- История помощи -->
-        <div class="cyber-block">
+        <section class="cyber-block">
             <h2>📋 Помощь Меценатов за все время</h2>
             <table class="history-table">
                 <thead>
@@ -347,67 +572,73 @@
                 <tbody>
                     <tr>
                         <td>PayPal</td>
-                        <td style="color: #00ff66; font-family: 'Courier New', monospace; font-weight: bold;">+ 8084 UAH</td>
+                        <td class="amount-green">+ 8084 UAH</td>
                         <td>За весь период</td>
                     </tr>
                     <tr>
                         <td>PayPal</td>
-                        <td style="color: #00ff66; font-family: 'Courier New', monospace; font-weight: bold;">+ 3000 UAH</td>
+                        <td class="amount-green">+ 3000 UAH</td>
                         <td>За весь период</td>
                     </tr>
                     <tr>
                         <td>DonationAlerts</td>
-                        <td style="color: #00ff66; font-family: 'Courier New', monospace; font-weight: bold;">+ 575 UAH</td>
+                        <td class="amount-green">+ 575 UAH</td>
                         <td>За весь период</td>
                     </tr>
                 </tbody>
             </table>
-        </div>
+        </section>
 
         <!-- Обратная связь и Памятка -->
         <div class="grid-2">
-            <div class="cyber-block" style="margin-bottom: 0;">
+            <section class="cyber-block">
                 <h2>📡 Обратная связь</h2>
-                <p style="font-size: 0.9em; color: #a0a0b0; line-height: 1.5; margin: 0;">
-                    Если донат по какой-то причине не отобразился в таблице или возникли вопросы по переводу — пиши в чат во время стрима или в личные сообщения. Всё проверим и поправим!
+                <p style="font-size: 0.9em; color: var(--text-muted); line-height: 1.55; margin: 0;">
+                    Если донат по какой-то причине не отобразился в таблице или возникли вопросы по переводу — пиши в чат во время стрима или в личные сообщения. Всё проверим и поправим.
                 </p>
-            </div>
+            </section>
 
-            <div class="cyber-block" style="margin-bottom: 0;">
+            <section class="cyber-block">
                 <h2>💡 Памятка по переводам</h2>
-                <p style="font-size: 0.9em; color: #a0a0b0; line-height: 1.5; margin: 0;">
-                    При переводе через зарубежные карты или PayPal конвертация в гривну идет по курсу твоего банка. Для переводов без лишних комиссий лучше использовать прямую ссылку на Монобанку.
+                <p style="font-size: 0.9em; color: var(--text-muted); line-height: 1.55; margin: 0;">
+                    При переводе через зарубежные карты или платёжные сервисы конвертация идёт по курсу твоего банка. Для переводов без лишних комиссий удобнее использовать прямую ссылку на Monobank.
                 </p>
-            </div>
+            </section>
         </div>
 
         <!-- FAQ и Цели -->
         <div class="grid-2">
-            <div class="cyber-block" style="margin-bottom: 0;">
+            <section class="cyber-block">
                 <h2>❓ Частые вопросы</h2>
-                <div style="font-size: 0.88em; color: #a0a0b0; display: flex; flex-direction: column; gap: 10px;">
-                    <div><strong style="color: #fff;">Как сделать анонимный донат?</strong><br>Укажи любое имя или оставь поле пустым при переводе через DonationAlerts.</div>
-                    <div><strong style="color: #fff;">Куда идут алерты?</strong><br>Все донаты мгновенно триггерят оповещение прямо на стриме.</div>
+                <div style="font-size: 0.88em; color: var(--text-muted); display: flex; flex-direction: column; gap: 12px;">
+                    <div><strong style="color: #fff;">Как сделать анонимный донат?</strong><br>Укажи любое имя или оставь поле пустым при отправке через сервис алертов.</div>
+                    <div><strong style="color: #fff;">Куда идут алерты?</strong><br>Донаты через сервисы алертов появляются на экране во время эфира.</div>
                 </div>
-            </div>
+            </section>
 
-            <div class="cyber-block" style="margin-bottom: 0;">
+            <section class="cyber-block">
                 <h2>⚡ Бонусы и Цели</h2>
-                <ul style="margin: 0; padding-left: 18px; font-size: 0.88em; color: #a0a0b0; display: flex; flex-direction: column; gap: 6px;">
-                    <li>Приоритетный вывод TTS-сообщений на стриме.</li>
-                    <li>Доступ к кастомным ролям и эмоциям в комьюнити.</li>
-                    <li>Оплата стабильной работы сервера и апгрейд железа.</li>
+                <ul style="margin: 0; padding-left: 18px; font-size: 0.88em; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px;">
+                    <li>Вывод сообщений и алертов на стриме.</li>
+                    <li>Статус и благодарность в комьюнити.</li>
+                    <li>Стабильная работа стримов и апгрейд сетапа.</li>
                 </ul>
-            </div>
+            </section>
         </div>
+    </main>
 
-    </div>
-
-    <!-- Скрипт редиректа для трекер-кнопок -->
     <script>
-        function redirectToPay(e, url) {
-            e.preventDefault();
-            window.open(url, '_blank');
+        document.querySelectorAll('.preset-row').forEach(row => {
+            row.addEventListener('click', (e) => {
+                const chip = e.target.closest('.preset-chip');
+                if (!chip) return;
+                row.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+            });
+        });
+
+        function openPay(url) {
+            window.open(url, '_blank', 'noopener,noreferrer');
         }
     </script>
 </body>
