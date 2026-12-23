@@ -48,7 +48,27 @@
             overflow-x: hidden;
         }
 
-        /* Сканирующая линия в стиле Murkoff / VHS */
+        /* ===== ИНТЕРАКТИВНЫЙ ФОН (ЗВЁЗДЫ + ПАРАЛЛАКС СВЕЧЕНИЯ) ===== */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #bg-glow {
+            position: fixed;
+            inset: -20%;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(40% 40% at var(--mx, 50%) var(--my, 50%), rgba(145, 70, 255, 0.16), transparent 65%),
+                radial-gradient(45% 45% at 15% 80%, rgba(125, 211, 252, 0.12), transparent 70%),
+                radial-gradient(50% 50% at 85% 20%, rgba(255, 51, 75, 0.10), transparent 70%);
+            transition: background 0.12s ease-out;
+        }
+
+        /* Сканирующая линия в стиле Murkoff / VHS (смягчена для чёткости текста) */
         .scanline-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -56,13 +76,13 @@
                 to bottom,
                 rgba(255,255,255,0),
                 rgba(255,255,255,0) 50%,
-                rgba(0, 0, 0, 0.25) 50%,
-                rgba(0, 0, 0, 0.25)
+                rgba(0, 0, 0, 0.22) 50%,
+                rgba(0, 0, 0, 0.22)
             );
             background-size: 100% 4px;
             pointer-events: none;
-            z-index: 999;
-            opacity: 0.55;
+            z-index: 40;
+            opacity: 0.28;
         }
 
         /* Неовое свечение элементов */
@@ -84,6 +104,48 @@
             box-shadow: 0 0 25px rgba(125, 211, 252, 0.18), inset 0 0 15px rgba(145, 70, 255, 0.12);
         }
 
+        /* ===== НЕОНОВАЯ БЕГАЮЩАЯ ОБВОДКА (NEON SWEEP) ===== */
+        @property --border-angle {
+            syntax: "<angle>";
+            inherits: false;
+            initial-value: 0deg;
+        }
+
+        @keyframes borderSpin {
+            to { --border-angle: 360deg; }
+        }
+
+        .neon-sweep {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .neon-sweep::after {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1.5px;
+            pointer-events: none;
+            z-index: 5;
+            background: conic-gradient(
+                from var(--border-angle),
+                transparent 0deg,
+                #7dd3fc 50deg,
+                #9146FF 90deg,
+                #ff334b 125deg,
+                transparent 165deg,
+                transparent 360deg
+            );
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            filter: drop-shadow(0 0 6px rgba(145, 70, 255, 0.45));
+            animation: borderSpin 4.2s linear infinite;
+            opacity: 0.85;
+        }
+
         /* Glassmorphism карточки */
         .glass-panel {
             background: rgba(12, 12, 20, 0.78);
@@ -92,12 +154,18 @@
             border: 1px solid rgba(145, 70, 255, 0.28);
         }
 
+        /* 3D-наклон для карточки профиля */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.16s ease-out;
+        }
+
         /* Падающие снежинки */
         #snow-container {
             position: fixed;
             inset: 0;
             pointer-events: none;
-            z-index: 998;
+            z-index: 35;
             overflow: hidden;
         }
         .snowflake {
@@ -168,15 +236,26 @@
 
         /* Кастомное модальное уведомление */
         #custom-toast {
+            pointer-events: none;
             transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
         #custom-toast.show {
             opacity: 1;
             transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* Исправленный градиент гирлянды */
+        .garland-bar {
+            background: linear-gradient(90deg, #9146FF 0%, #7dd3fc 25%, #ff334b 50%, #fcd34d 75%, #9146FF 100%);
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col relative selection:bg-cyber-purple selection:text-white">
+
+    <!-- Интерактивный фон -->
+    <canvas id="bg-canvas"></canvas>
+    <div id="bg-glow"></div>
 
     <!-- Сканирующий фоновый оверлей -->
     <div class="scanline-overlay"></div>
@@ -185,14 +264,27 @@
     <div id="snow-container"></div>
 
     <!-- Анимированные размытые неоновые и морозные сферы на фоне -->
-    <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-cyber-purple/15 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-cyber-red/10 rounded-full blur-[140px] pointer-events-none"></div>
-    <div class="fixed top-[25%] left-[35%] w-[420px] h-[420px] bg-sky-400/10 rounded-full blur-[130px] pointer-events-none"></div>
+    <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-cyber-purple/15 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-cyber-red/10 rounded-full blur-[140px] pointer-events-none z-0"></div>
+    <div class="fixed top-[25%] left-[35%] w-[420px] h-[420px] bg-sky-400/10 rounded-full blur-[130px] pointer-events-none z-0"></div>
+
+    <!-- Мини-кнопка быстрого управления звуком -->
+    <button id="mini-sound-btn"
+            onclick="if(typeof togglePlay === 'function') togglePlay();"
+            title="Включить / выключить звук"
+            aria-label="Включить или выключить звук"
+            class="fixed bottom-5 left-5 z-50 w-10 h-10 rounded-xl glass-panel border border-sky-300/40 flex items-center justify-center text-sky-200 hover:text-white hover:border-cyber-purple transition-all active:scale-95 shadow-lg shadow-cyber-purple/25">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+    </button>
 
     <!-- ВЕРХНЯЯ НОВОГОДНЯЯ НАВИГАЦИЯ -->
     <header class="sticky top-0 z-50 w-full glass-panel border-b border-sky-300/30 shadow-lg shadow-cyber-purple/15">
-        <!-- Тонкая неоновая гирлянда по самому верху -->
-        <div class="w-full h-[3px] bg-gradient-to-r from-cyber-purple via-sky-300 via-cyber-red via-amber-300 to-cyber-purple opacity-85"></div>
+        <!-- Многоцветная неоновая гирлянда по самому верху -->
+        <div class="w-full h-[3px] garland-bar opacity-90"></div>
 
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4 relative">
             <!-- Логотип бренда с новогодним декором -->
@@ -233,13 +325,13 @@
     </header>
 
     <!-- ОСНОВНОЙ КОНТЕНТ (3 Колонки) -->
-    <div id="page-content" class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div id="page-content" class="relative z-10 flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         <!-- ЛЕВАЯ КОЛОНКА -->
         <aside class="lg:col-span-3 flex flex-col gap-6">
             
-            <!-- Профиль стримера -->
-            <div class="glass-panel rounded-2xl p-5 border border-sky-300/35 glow-purple text-center relative group">
+            <!-- Профиль стримера (с 3D-наклоном и неоновой обводкой) -->
+            <div id="profile-tilt" class="glass-panel neon-sweep tilt-card rounded-2xl p-5 border border-sky-300/35 glow-purple text-center relative group">
                 <div class="absolute inset-0 rounded-2xl bg-gradient-to-b from-sky-400/10 via-cyber-purple/10 to-transparent opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
                 
                 <div class="relative z-10">
@@ -329,8 +421,8 @@
         <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
         <main class="lg:col-span-6 flex flex-col gap-6">
 
-            <!-- Приветственный глав-блок -->
-            <div class="glass-panel rounded-2xl p-6 text-center border border-sky-300/40 glow-winter relative">
+            <!-- Приветственный глав-блок (с неоновой обводкой) -->
+            <div class="glass-panel neon-sweep rounded-2xl p-6 text-center border border-sky-300/40 glow-winter relative">
                 <div class="flex items-center justify-center gap-2 text-xs font-mono text-sky-300 mb-2">
                     <span>🦌</span>
                     <span>СЕЗОННОЕ ОБНОВЛЕНИЕ • ЗИМА / НОВЫЙ ГОД</span>
@@ -363,16 +455,19 @@
                         </div>
                         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-xs text-white">
                             <li class="p-2 rounded-lg bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-between">
-                                <span>Flent</span> <span class="text-yellow-400">👑</span>
+                                <span>Flent</span> <span class="text-yellow-400"> 🎄</span>
                             </li>
                             <li class="p-2 rounded-lg bg-slate-300/10 border border-slate-300/30 flex items-center justify-between">
-                                <span>Stevenrichter1996</span> <span class="text-sky-300">❄️</span>
+                                <span>Stevenrichter1996</span> <span class="text-sky-300"> 🎄</span>
                             </li>
                             <li class="p-2 rounded-lg bg-amber-700/10 border border-amber-700/30 flex items-center justify-between">
-                                <span>Ravenous_vest</span> <span>🎄</span>
+                                <span>Ravenous_vest</span> <span> 🎄</span>
                             </li>
                             <li class="p-2 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-between">
-                                <span>au_hero_wormix_54</span> <span>🦌</span>
+                                <span>au_hero_wormix_54</span> <span> 🎄</span>
+                                </li>
+                            <li class="p-2 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-between">
+                                <span>AnarCH</span> <span> 🎄</span>
                             </li>
                         </ul>
                     </div>
@@ -582,7 +677,7 @@
     </div>
 
     <!-- Футер страницы -->
-    <footer class="w-full mt-auto border-t border-sky-300/20 bg-cyber-bg/90 py-6 text-center text-xs font-mono text-cyber-muted relative">
+    <footer class="relative z-10 w-full mt-auto border-t border-sky-300/20 bg-cyber-bg/90 py-6 text-center text-xs font-mono text-cyber-muted">
         <div class="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center gap-3">
             <div>
                 ❄️ © 2026 <span class="text-white font-bold">PashaShineHub</span>. Все права защищены Murkoff Corporation. 🎄
@@ -598,7 +693,7 @@
     </footer>
 
     <!-- Кастомное всплывающее окно Пасхалки -->
-    <div id="custom-toast" class="fixed bottom-6 right-6 z-50 max-w-sm bg-cyber-card/95 border-2 border-cyber-purple rounded-2xl p-4 shadow-2xl shadow-cyber-purple/40 opacity-0 transform translate-y-8 scale-95 pointer-events-none backdrop-blur-md">
+    <div id="custom-toast" class="fixed bottom-6 right-6 z-50 max-w-sm bg-cyber-card/95 border-2 border-cyber-purple rounded-2xl p-4 shadow-2xl shadow-cyber-purple/40 opacity-0 transform translate-y-8 scale-95 backdrop-blur-md">
         <div class="flex items-start gap-3">
             <span class="text-2xl">⚠️</span>
             <div>
@@ -611,8 +706,79 @@
     <!-- Общий плеер + бесшовная навигация -->
     <script src="hub-player.js"></script>
 
-    <!-- Пасхалки, карточки и генератор снегопада -->
+    <!-- Интерактивный фон, 3D-наклон, пасхалки и снегопад -->
     <script>
+        // 1. Интерактивный параллакс свечения и 3D-наклон карточки профиля
+        const bgGlow = document.getElementById('bg-glow');
+        const profileTilt = document.getElementById('profile-tilt');
+
+        window.addEventListener('mousemove', (e) => {
+            const nx = e.clientX / window.innerWidth;
+            const ny = e.clientY / window.innerHeight;
+            if (bgGlow) {
+                bgGlow.style.setProperty('--mx', `${nx * 100}%`);
+                bgGlow.style.setProperty('--my', `${ny * 100}%`);
+            }
+            if (profileTilt && window.innerWidth >= 1024) {
+                const rect = profileTilt.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const dx = (e.clientX - cx) / rect.width;
+                const dy = (e.clientY - cy) / rect.height;
+                const rx = Math.max(-7, Math.min(7, -dy * 6));
+                const ry = Math.max(-7, Math.min(7, dx * 6));
+                profileTilt.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+            }
+        });
+
+        window.addEventListener('mouseleave', () => {
+            if (profileTilt) profileTilt.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+        });
+
+        // 2. Звёздное небо на Canvas
+        (function initStarfield() {
+            const canvas = document.getElementById('bg-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w, h, stars = [];
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+                stars = Array.from({ length: 95 }, () => ({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 1.4 + 0.3,
+                    a: Math.random() * Math.PI * 2,
+                    s: Math.random() * 0.015 + 0.005,
+                    vy: Math.random() * 0.14 + 0.03
+                }));
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                for (const st of stars) {
+                    st.a += st.s;
+                    st.y -= st.vy;
+                    if (st.y < 0) {
+                        st.y = h;
+                        st.x = Math.random() * w;
+                    }
+                    const alpha = 0.2 + Math.abs(Math.sin(st.a)) * 0.65;
+                    ctx.fillStyle = `rgba(224, 242, 254, ${alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        })();
+
+        // 3. Интерактив карточек сезонов
         function inspectCard(cardElement) {
             cardElement.classList.add('border-cyber-green', 'shadow-lg', 'shadow-cyber-green/30');
             setTimeout(() => {
@@ -620,6 +786,7 @@
             }, 600);
         }
 
+        // 4. Пасхалка на аватарке
         const easterEggMessages = [
             "👁️ Доктор Истерман наблюдает за вами... Даже в Новый год.",
             "⚡ Подача тока на гирлянды фермы... Всё в норме.",
@@ -635,16 +802,14 @@
 
             toastMsg.innerText = randomMsg;
             toast.classList.add('show');
-            toast.style.pointerEvents = 'auto';
 
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
                 toast.classList.remove('show');
-                toast.style.pointerEvents = 'none';
             }, 3500);
         }
 
-        // Лёгкий фоновый снегопад
+        // 5. Лёгкий фоновый снегопад
         (function initSnowfall() {
             const container = document.getElementById('snow-container');
             if (!container) return;
