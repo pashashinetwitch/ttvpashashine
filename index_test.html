@@ -48,18 +48,6 @@
             overflow-x: hidden;
         }
 
-        body.gate-locked #page-content,
-        body.gate-locked header,
-        body.gate-locked footer {
-            opacity: 0;
-            pointer-events: none;
-            transform: scale(0.985);
-        }
-
-        header, #page-content, footer {
-            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 0.9, 0.32, 1);
-        }
-
         /* ===== ИНТЕРАКТИВНЫЙ ФОН (ЗВЁЗДЫ + ПАРАЛЛАКС СВЕЧЕНИЯ) ===== */
         #bg-canvas {
             position: fixed;
@@ -78,52 +66,6 @@
                 radial-gradient(45% 45% at 15% 80%, rgba(125, 211, 252, 0.12), transparent 70%),
                 radial-gradient(50% 50% at 85% 20%, rgba(255, 51, 75, 0.10), transparent 70%);
             transition: background 0.12s ease-out;
-        }
-
-        /* ===== ВХОДНАЯ ЗАГЛУШКА (GATE) ===== */
-        .gate-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background: rgba(5, 5, 10, 0.92);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            color: #f8fafc;
-            cursor: pointer;
-            transition: opacity 0.45s ease, visibility 0.45s ease;
-        }
-
-        .gate-overlay.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .gate-text {
-            font-size: clamp(20px, 4vw, 30px);
-            font-weight: 800;
-            letter-spacing: 0.05em;
-            text-shadow: 0 0 18px rgba(145, 70, 255, 0.75), 0 0 36px rgba(125, 211, 252, 0.35);
-            animation: gatePulse 2.2s ease-in-out infinite;
-        }
-
-        .gate-sub {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            opacity: 0.65;
-            text-transform: uppercase;
-            letter-spacing: 0.16em;
-            color: #7dd3fc;
-        }
-
-        @keyframes gatePulse {
-            0%, 100% { opacity: 0.72; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.03); }
         }
 
         /* Сканирующая линия в стиле Murkoff / VHS (смягчена для чёткости текста) */
@@ -309,13 +251,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col relative selection:bg-cyber-purple selection:text-white gate-locked">
-
-    <!-- Входная заглушка (gate) -->
-    <div id="gate" class="gate-overlay">
-        <div class="gate-text">❄️ нажми, чтобы войти ❄️</div>
-        <div class="gate-sub">PashaShineHub • click to enter</div>
-    </div>
+<body class="min-h-screen flex flex-col relative selection:bg-cyber-purple selection:text-white">
 
     <!-- Интерактивный фон -->
     <canvas id="bg-canvas"></canvas>
@@ -767,24 +703,9 @@
     <!-- Общий плеер + бесшовная навигация -->
     <script src="hub-player.js"></script>
 
-    <!-- Интерактивный фон, gate, 3D-наклон, пасхалки и снегопад -->
+    <!-- Интерактивный фон, 3D-наклон, пасхалки и снегопад -->
     <script>
-        // 1. Входная заглушка (gate)
-        const gate = document.getElementById('gate');
-        if (gate) {
-            gate.addEventListener('click', () => {
-                gate.classList.add('hidden');
-                document.body.classList.remove('gate-locked');
-                if (typeof togglePlay === 'function') {
-                    const trackTitle = document.getElementById('track-title');
-                    if (trackTitle && trackTitle.textContent.includes('отключен')) {
-                        try { togglePlay(); } catch (e) {}
-                    }
-                }
-            });
-        }
-
-        // 2. Интерактивный параллакс свечения и 3D-наклон карточки профиля
+        // 1. Интерактивный параллакс свечения и 3D-наклон карточки профиля
         const bgGlow = document.getElementById('bg-glow');
         const profileTilt = document.getElementById('profile-tilt');
 
@@ -811,7 +732,7 @@
             if (profileTilt) profileTilt.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
         });
 
-        // 3. Звёздное небо на Canvas
+        // 2. Звёздное небо на Canvas
         (function initStarfield() {
             const canvas = document.getElementById('bg-canvas');
             if (!canvas) return;
@@ -854,7 +775,7 @@
             draw();
         })();
 
-        // 4. Интерактив карточек сезонов
+        // 3. Интерактив карточек сезонов
         function inspectCard(cardElement) {
             cardElement.classList.add('border-cyber-green', 'shadow-lg', 'shadow-cyber-green/30');
             setTimeout(() => {
@@ -862,7 +783,7 @@
             }, 600);
         }
 
-        // 5. Пасхалка на аватарке
+        // 4. Пасхалка на аватарке
         const easterEggMessages = [
             "👁️ Доктор Истерман наблюдает за вами... Даже в Новый год.",
             "⚡ Подача тока на гирлянды фермы... Всё в норме.",
@@ -885,7 +806,7 @@
             }, 3500);
         }
 
-        // 6. Лёгкий фоновый снегопад
+        // 5. Лёгкий фоновый снегопад
         (function initSnowfall() {
             const container = document.getElementById('snow-container');
             if (!container) return;
